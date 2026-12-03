@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="DungeonResource" format=3 uid="uid://oxgvq2v3kmqd"]
+
+[ext_resource type="Script" uid="uid://boimvs3c0274r" path="res://Scripts/Resource/map_resource.gd" id="1_0lydb"]
+[ext_resource type="Script" uid="uid://btfl6wvmpmxet" path="res://Scripts/Resource/tile_resource.gd" id="2_hpcyt"]
+[ext_resource type="Script" uid="uid://dyw6s3vmeh3aq" path="res://Scripts/Resource/dungeon_resource.gd" id="3_i57n5"]
+[ext_resource type="Texture2D" uid="uid://dtsng135p1i7k" path="res://Graphics/UI/Tile/icon_brick_wall.png" id="4_xjkgg"]
+[ext_resource type="Texture2D" uid="uid://drsi1tuooe0df" path="res://Graphics/UI/Tile/map_tile_brick_wall.png" id="5_loprr"]
+[ext_resource type="Texture2D" uid="uid://bg2w0x26qgw2s" path="res://Graphics/UI/logo new new.png" id="6_uslrx"]
+[ext_resource type="Texture2D" uid="uid://s2ijtlvd3apu" path="res://Graphics/UI/Tile/icon_horizontal_stairs.png" id="7_loprr"]
+[ext_resource type="Texture2D" uid="uid://mcxch56m0c8j" path="res://Graphics/UI/Tile/map_tile_brick_wall_h_stair.png" id="8_loprr"]
+[ext_resource type="Texture2D" uid="uid://ro2rhtg1aj4l" path="res://Graphics/UI/Tile/icon_vertical_stairs.png" id="9_0lydb"]
+[ext_resource type="Texture2D" uid="uid://b7ukqufsbrvha" path="res://Graphics/UI/Tile/map_tile_brick_wall_v_stair.png" id="10_0lydb"]
+
+[sub_resource type="Resource" id="Resource_ldp16"]
+script = ExtResource("1_0lydb")
+size = Vector2i(15, 15)
+metadata/_custom_type_script = "uid://boimvs3c0274r"
+
+[sub_resource type="Resource" id="Resource_wtl8u"]
+script = ExtResource("2_hpcyt")
+neighbour_tag = Array[int]([1, 2])
+texture = ExtResource("6_uslrx")
+icon_texture = ExtResource("4_xjkgg")
+joined_sides_atlas = ExtResource("5_loprr")
+metadata/_custom_type_script = "uid://btfl6wvmpmxet"
+
+[sub_resource type="Resource" id="Resource_tdtix"]
+script = ExtResource("2_hpcyt")
+neighbour_tag = Array[int]([1, 3])
+texture = ExtResource("6_uslrx")
+icon_texture = ExtResource("7_loprr")
+joined_sides_atlas = ExtResource("8_loprr")
+metadata/_custom_type_script = "uid://btfl6wvmpmxet"
+
+[sub_resource type="Resource" id="Resource_0lydb"]
+script = ExtResource("2_hpcyt")
+neighbour_tag = Array[int]([1, 3])
+texture = ExtResource("6_uslrx")
+icon_texture = ExtResource("9_0lydb")
+joined_sides_atlas = ExtResource("10_0lydb")
+metadata/_custom_type_script = "uid://btfl6wvmpmxet"
+
+[resource]
+script = ExtResource("3_i57n5")
+tileset = Array[ExtResource("2_hpcyt")]([SubResource("Resource_wtl8u"), SubResource("Resource_tdtix"), SubResource("Resource_0lydb")])
+map = SubResource("Resource_ldp16")
+metadata/_custom_type_script = "uid://dyw6s3vmeh3aq"

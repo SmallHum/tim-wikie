@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://cv82aovyyvfs6"]
+
+[ext_resource type="Script" uid="uid://e3wtn5p6fq2m" path="res://Scripts/UI/dungeon_ui.gd" id="1_1d6bb"]
+[ext_resource type="Script" uid="uid://dp3pd46xv6w81" path="res://Scripts/Converter/dungeon_converter.gd" id="2_etxll"]
+[ext_resource type="Script" uid="uid://btfl6wvmpmxet" path="res://Scripts/Resource/tile_resource.gd" id="2_tq52j"]
+[ext_resource type="Script" uid="uid://cv7yma7epeijb" path="res://Scripts/Converter/map_converter.gd" id="3_8r7h4"]
+[ext_resource type="Resource" uid="uid://oxgvq2v3kmqd" path="res://Resources/empty_dungeon_resource.tres" id="3_sjroh"]
+[ext_resource type="Script" uid="uid://h14uk2oi02w" path="res://Scripts/UI/map_ui.gd" id="4_4fcha"]
+[ext_resource type="PackedScene" uid="uid://cnvvgxmxft56m" path="res://Scenes/UI/map_tile_prefab.tscn" id="4_opnl5"]
+[ext_resource type="Script" uid="uid://de7ijklr2ijvd" path="res://Scripts/UI/tileset_ui.gd" id="7_ftm5e"]
+[ext_resource type="Script" uid="uid://gee3ni84iafx" path="res://Scripts/Converter/map_tile_converter.gd" id="8_f7d5y"]
+[ext_resource type="Texture2D" uid="uid://whhk2ahnxg5b" path="res://Graphics/UI/Background/map_texture.png" id="8_tdtix"]
+[ext_resource type="PackedScene" uid="uid://nnqx6vrqil6g" path="res://Scenes/UI/tileset_tile_prefab.tscn" id="8_tungp"]
+[ext_resource type="Script" uid="uid://mr84t46onhx5" path="res://Scripts/Converter/tileset_converter.gd" id="9_tq52j"]
+[ext_resource type="Script" uid="uid://k05swnlxlpjj" path="res://Scripts/Converter/tileset_tile_converter.gd" id="13_rw8q5"]
+
+[sub_resource type="Resource" id="Resource_tungp"]
+script = ExtResource("2_tq52j")
+metadata/_custom_type_script = "uid://btfl6wvmpmxet"
+
+[sub_resource type="GDScript" id="GDScript_tq52j"]
+resource_name = "zoom_slider"
+script/source = "extends HSlider
+
+@onready var zoom_in_button: Button = $\"../ZoomIn\"
+@onready var zoom_out_button: Button = $\"../ZoomOut\"
+
+func _ready() -> void:
+	zoom_in_button.pressed.connect(func(): value += 1)
+	zoom_out_button.pressed.connect(func(): value -= 1)
+"
+
+[sub_resource type="Resource" id="Resource_tq52j"]
+metadata/__load_path__ = "res://Scenes/UI/tileset_joined_tile_prefab.tscn"
+
+[node name="DungeonUI" type="PanelContainer" unique_id=1552083001]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1d6bb")
+eraser_tile = SubResource("Resource_tungp")
+
+[node name="DungeonConverter" type="Node" parent="." unique_id=996052657]
+script = ExtResource("2_etxll")
+test_unpack = ExtResource("3_sjroh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1017922794]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=746687101]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+
+[node name="ZoomOut" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1063528058]
+custom_minimum_size = Vector2(36, 36)
+custom_maximum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 4
+text = "-"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/HBoxContainer2" unique_id=1481634482]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 4
+offset_transform_position = Vector2(0, 30.05)
+max_value = 4.0
+value = 1.0
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+ticks_position = 3
+script = SubResource("GDScript_tq52j")
+
+[node name="ZoomIn" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1562908929]
+custom_minimum_size = Vector2(36, 36)
+custom_maximum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_horizontal = 5
+size_flags_vertical = 4
+text = "+"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=518603225]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MapContainer" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=2003889317]
+propagate_maximum_size = true
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Map" type="ScrollContainer" parent="VBoxContainer/HBoxContainer/MapContainer" unique_id=359541216]
+propagate_maximum_size = true
+clip_contents = false
+layout_mode = 0
+offset_right = 928.0
+offset_bottom = 652.0
+size_flags_horizontal = 3
+offset_transform_visual_only = false
+accessibility_region = true
+script = ExtResource("4_4fcha")
+map_tile_prefab = ExtResource("4_opnl5")
+
+[node name="MapConverter" type="Node" parent="VBoxContainer/HBoxContainer/MapContainer/Map" unique_id=1241671378]
+script = ExtResource("3_8r7h4")
+
+[node name="MapTileConverter" type="Node" parent="VBoxContainer/HBoxContainer/MapContainer/Map" unique_id=1995325090]
+script = ExtResource("8_f7d5y")
+
+[node name="Background" type="TextureRect" parent="VBoxContainer/HBoxContainer/MapContainer/Map" unique_id=1918961099]
+custom_minimum_size = Vector2(5000, 5000)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0, 0)
+offset_transform_visual_only = false
+mouse_filter = 2
+texture = ExtResource("8_tdtix")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/HBoxContainer/MapContainer/Map" unique_id=540227031]
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="Tileset" type="ScrollContainer" parent="VBoxContainer/HBoxContainer" unique_id=240924531]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.37
+script = ExtResource("7_ftm5e")
+tileset_tile_prefab = ExtResource("8_tungp")
+tileset_joined_tile_prefab = SubResource("Resource_tq52j")
+
+[node name="TilesetConverter" type="Node" parent="VBoxContainer/HBoxContainer/Tileset" unique_id=2052964123]
+script = ExtResource("9_tq52j")
+
+[node name="TilesetTileConverter" type="Node" parent="VBoxContainer/HBoxContainer/Tileset" unique_id=1275701933]
+script = ExtResource("13_rw8q5")
+
+[node name="Container" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/Tileset" unique_id=98724748]
+layout_mode = 2
