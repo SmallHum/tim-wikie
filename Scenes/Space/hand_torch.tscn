@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://crjinlqlyalxm"]
+
+[ext_resource type="Texture2D" uid="uid://fn05rwega3tk" path="res://Graphics/Space/Torch/flame1.png" id="1_748fr"]
+[ext_resource type="Texture2D" uid="uid://ivyne21fcgts" path="res://Graphics/Space/Torch/flame2.png" id="2_36tqi"]
+[ext_resource type="Texture2D" uid="uid://c53gdyqrh7gks" path="res://Graphics/Space/Torch/flame3.png" id="3_7ccsc"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_ffgcb"]
+size = Vector3(0.12, 0.98, 0.125)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8sadt"]
+albedo_color = Color(0.83, 0.61586, 0.47309998, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ffgcb"]
+size = Vector2(0.32, 0.31)
+orientation = 2
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_8sadt"]
+frames = 3
+speed_scale = 5.1
+frame_0/texture = ExtResource("1_748fr")
+frame_1/texture = ExtResource("2_36tqi")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("3_7ccsc")
+frame_2/duration = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dlaiq"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = SubResource("AnimatedTexture_8sadt")
+texture_filter = 0
+billboard_mode = 1
+
+[node name="Torch" type="Node3D" unique_id=154987511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1554445, 0.12625921, 0.06133592)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1032237986]
+transform = Transform3D(1, 0, 0, 0, -0.82323766, 0.56769687, 0, -0.56769687, -0.82323766, 0, 0, 0.1961261)
+layers = 2
+mesh = SubResource("PrismMesh_ffgcb")
+surface_material_override/0 = SubResource("StandardMaterial3D_8sadt")
+
+[node name="Flame" type="MeshInstance3D" parent="." unique_id=817334645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54959834, 0.48389316)
+layers = 2
+mesh = SubResource("PlaneMesh_ffgcb")
+surface_material_override/0 = SubResource("StandardMaterial3D_dlaiq")

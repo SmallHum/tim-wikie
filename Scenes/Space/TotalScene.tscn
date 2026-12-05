@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cts5d7vrcdd86"]
+
+[ext_resource type="Texture2D" uid="uid://cupqqjn8nd3qu" path="res://Graphics/UI/Background/map_texture.webp" id="1_7alch"]
+[ext_resource type="Texture2D" uid="uid://bm4bxllvv6dbt" path="res://Graphics/Space/Stairs/stairs.png" id="2_nq3c7"]
+
+[sub_resource type="GDScript" id="GDScript_ffgcb"]
+resource_name = "result"
+script/source = "extends Control
+
+@export var progress_bar: TextureProgressBar
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	var resulting_percent = CurrentScene.instance.compare_dungeon_resources()*100
+	await get_tree().create_timer(1.0).timeout
+	create_tween().tween_property(progress_bar, \"value\", resulting_percent, 2).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CIRC)
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_ffgcb"]
+font_size = 24
+outline_size = 7
+outline_color = Color(0, 0, 0, 1)
+
+[node name="TotalScene" type="Control" unique_id=752986854 node_paths=PackedStringArray("progress_bar")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_ffgcb")
+progress_bar = NodePath("TextureProgressBar")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=224755498]
+layout_mode = 0
+offset_right = 1281.0
+offset_bottom = 722.0
+texture = ExtResource("1_7alch")
+
+[node name="Label" type="Label" parent="." unique_id=572068783]
+layout_mode = 0
+offset_left = 510.0
+offset_top = 224.0
+offset_right = 747.0
+offset_bottom = 258.0
+text = "Результат работы..."
+label_settings = SubResource("LabelSettings_ffgcb")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1527944890]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 279.0
+offset_right = 881.0
+offset_bottom = 407.0
+texture_progress = ExtResource("2_nq3c7")

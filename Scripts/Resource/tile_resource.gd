@@ -6,6 +6,10 @@ enum TileNeighbourTag{
 	INSIDE_SPACE,
 	BRICK_WALL,
 	STAIRS,
+	STAIRS_VERTICAL,
+	STAIRS_HORIZONTAL,
+	ENTRANCE,
+	KARAKULYA
 	}
 
 @export var neighbour_tag: Array[TileNeighbourTag]
@@ -13,5 +17,13 @@ enum TileNeighbourTag{
 @export var texture: Texture2D
 @export var icon_texture: Texture2D
 @export var joined_sides_atlas: Texture2D
+@export var erasable: bool = true
 
-@export var tile_space: PackedScene
+#казан
+#зелье
+#пиво
+#сумка
+#телега 
+#шляпа
+
+#код инкубатора: пусть сгинет всякий познавший смысл сия послания

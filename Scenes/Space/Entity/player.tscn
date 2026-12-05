@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://qwumo08tmoci"]
+
+[ext_resource type="Script" uid="uid://dee7fx7sybgbp" path="res://Scripts/Space/Entity/player.gd" id="1_5seqx"]
+[ext_resource type="Script" uid="uid://26ovhs6dy2f1" path="res://Scripts/Space/Entity/player_raycast.gd" id="2_mp5jm"]
+[ext_resource type="PackedScene" uid="uid://crjinlqlyalxm" path="res://Scenes/Space/hand_torch.tscn" id="3_oxfcf"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ffgcb"]
+radius = 0.3803711
+
+[sub_resource type="GDScript" id="GDScript_oxfcf"]
+script/source = "extends Area3D
+
+@onready var player: Player = $\"..\"
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	body_entered.connect(on_body_entered)
+	
+func on_body_entered(body: Node3D) -> void:
+	if body is GoblinOnABike:
+		player.take_damage(3.5)
+	pass
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ffgcb"]
+size = Vector3(0.5800781, 1.954483, 0.61621094)
+
+[node name="Player" type="CharacterBody3D" unique_id=725281474]
+script = ExtResource("1_5seqx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1357793871]
+shape = SubResource("CapsuleShape3D_ffgcb")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2050058493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6691813, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=1398288369]
+target_position = Vector3(0, 0, -2)
+collide_with_areas = true
+script = ExtResource("2_mp5jm")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1738720744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5432732, -0.09858531)
+light_color = Color(0.7373128, 0.61734414, 0.5083057, 1)
+light_energy = 1.168
+omni_range = 10.0
+omni_attenuation = 1.875
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1778865785]
+collision_layer = 3
+collision_mask = 3
+script = SubResource("GDScript_oxfcf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1859783680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006919861, 0)
+shape = SubResource("BoxShape3D_ffgcb")
+
+[node name="Torch" parent="." unique_id=154987511 instance=ExtResource("3_oxfcf")]
+transform = Transform3D(-0.475, -1.3380075e-12, 7.1682976e-08, -2.3959528e-09, 0.47473487, -0.015867678, -7.164292e-08, -0.015867678, -0.47473487, 0.33384103, 0.46304297, -0.19397154)

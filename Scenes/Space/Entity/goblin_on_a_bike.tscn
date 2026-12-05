@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://nwxlfnhkf4a"]
+
+[ext_resource type="Script" uid="uid://bugvpsoc03tfy" path="res://Scripts/Space/Entity/goblin_on_a_bike.gd" id="1_eh24h"]
+[ext_resource type="PackedScene" uid="uid://bjd738rnvhlca" path="res://Scenes/Space/Entity/explosion_scene.tscn" id="2_8042r"]
+[ext_resource type="Script" uid="uid://cyx50gvdrutb2" path="res://Scripts/Space/Entity/kgb_sprite.gd" id="2_ebng3"]
+[ext_resource type="Material" uid="uid://d0or108ls5jam" path="res://Graphics/Space/kgb_sprite.tres" id="2_il1bk"]
+[ext_resource type="Texture2D" uid="uid://dy4abgurl5t67" path="res://Graphics/Space/Goblin/гоблеееееен_наааа_мотоцииикле_5из8.png" id="4_t4qxm"]
+[ext_resource type="Texture2D" uid="uid://c6yfk81l5yjn5" path="res://Graphics/Space/Goblin/гоблеееееен_наааа_мотоцииикле_4из8.png" id="5_yfw2b"]
+[ext_resource type="Texture2D" uid="uid://bqy0a4ktoo1b4" path="res://Graphics/Space/Goblin/гоблеееееен_наааа_мотоцииикле_3из8.png" id="6_ad7yh"]
+[ext_resource type="Texture2D" uid="uid://c34m64soop3ql" path="res://Graphics/Space/Goblin/гоблеееееен_наааа_мотоцииикле_2из8.png" id="7_8042r"]
+[ext_resource type="Texture2D" uid="uid://dj7gisbnbgmdt" path="res://Graphics/Space/Goblin/гоблеееееен_наааа_мотоцииикле_1из8.png" id="8_mmnav"]
+[ext_resource type="AudioStream" uid="uid://ho6rtkwg440e" path="res://Music/dungeon-goblinnamotocikle.ogg" id="9_yfw2b"]
+[ext_resource type="Texture2D" uid="uid://v83hplhqff5i" path="res://Graphics/Space/Goblin/гоблеееееен_наааа_мотоцииикле_едет_5_из_5.png" id="10_8leg3"]
+[ext_resource type="AudioStream" uid="uid://bfdppkaipwvvr" path="res://Sounds/explosion.ogg" id="10_ad7yh"]
+[ext_resource type="Texture2D" uid="uid://gm2tne7s3bnl" path="res://Graphics/Space/Goblin/гоблеееееен_наааа_мотоцииикле_едет_4_из_5.png" id="11_f6tom"]
+[ext_resource type="Texture2D" uid="uid://bbwslbxin6j73" path="res://Graphics/Space/Goblin/гоблеееееен_наааа_мотоцииикле_едет_3_из_5.png" id="12_txvog"]
+[ext_resource type="Texture2D" uid="uid://dgnyt65hcgxjp" path="res://Graphics/Space/Goblin/гоблеееееен_наааа_мотоцииикле_едет_2_из_5.png" id="13_12fnn"]
+[ext_resource type="Texture2D" uid="uid://m1iodtxuj66a" path="res://Graphics/Space/Goblin/гоблеееееен_наааа_мотоцииикле_едет_1_из_5.png" id="14_12r2w"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ffgcb"]
+orientation = 2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ffgcb"]
+radius = 0.25732422
+height = 1.9105835
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ffgcb"]
+size = Vector3(7.3046875, 5.873047, 8.026367)
+
+[sub_resource type="GDScript" id="GDScript_oxfcf"]
+resource_name = "goblin_raycast"
+script/source = "extends RayCast3D
+
+func _process(delta: float) -> void:
+	global_rotation.y = 0
+	target_position = 1.1 * (get_viewport().get_camera_3d().global_position - global_position)
+	
+	var collider = get_collider()
+	if collider is Player and not get_parent().activated:
+		get_parent().activate()
+"
+
+[node name="GoblinOnABike" type="CharacterBody3D" unique_id=66488106]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_eh24h")
+explosion_scene = ExtResource("2_8042r")
+
+[node name="Standing" type="MeshInstance3D" parent="." unique_id=1359681195]
+visible = false
+mesh = SubResource("PlaneMesh_ffgcb")
+surface_material_override/0 = ExtResource("2_il1bk")
+script = ExtResource("2_ebng3")
+up = ExtResource("4_t4qxm")
+up_left = ExtResource("5_yfw2b")
+left = ExtResource("6_ad7yh")
+down_left = ExtResource("7_8042r")
+down = ExtResource("8_mmnav")
+
+[node name="Riding" type="MeshInstance3D" parent="." unique_id=1271880896]
+mesh = SubResource("PlaneMesh_ffgcb")
+surface_material_override/0 = ExtResource("2_il1bk")
+script = ExtResource("2_ebng3")
+up = ExtResource("10_8leg3")
+up_left = ExtResource("11_f6tom")
+left = ExtResource("12_txvog")
+down_left = ExtResource("13_12fnn")
+down = ExtResource("14_12r2w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1757722369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0340271, 0)
+shape = SubResource("CapsuleShape3D_ffgcb")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1199536791]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.5268142, 0, -0.073)
+light_color = Color(0.58000004, 1, 0.63600004, 1)
+light_energy = 11.424
+spot_range = 14.595
+
+[node name="SpotLight3D2" type="OmniLight3D" parent="." unique_id=2062675814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.589, 0.63282967, 0)
+light_color = Color(0.58000004, 1, 0.63600004, 1)
+light_energy = 0.273
+omni_range = 2.573
+omni_attenuation = 4.443
+
+[node name="Area3D" type="Area3D" parent="." unique_id=249731692]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=466294912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.020141602, 0)
+shape = SubResource("BoxShape3D_ffgcb")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1953338109]
+stream = ExtResource("9_yfw2b")
+
+[node name="Explosion" type="AudioStreamPlayer3D" parent="." unique_id=344703540]
+stream = ExtResource("10_ad7yh")
+
+[node name="GoblinRaycast" type="RayCast3D" parent="." unique_id=2050638392]
+target_position = Vector3(0, 0, 1.955)
+script = SubResource("GDScript_oxfcf")

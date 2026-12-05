@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://b0sadxhn7540e"]
+
+[ext_resource type="Texture2D" uid="uid://b65icm656rn5m" path="res://Graphics/Space/Artifacts/marble.jpg" id="2_4i3gw"]
+[ext_resource type="Script" uid="uid://gus1mjxrqsbm" path="res://Scripts/Space/interaction_message.gd" id="3_alboe"]
+[ext_resource type="FontFile" uid="uid://rdlv18a8t4s3" path="res://Graphics/SimvolicaCyrillic.ttf" id="3_k35hg"]
+
+[sub_resource type="GDScript" id="GDScript_k35hg"]
+resource_name = "saying_interactible"
+script/source = "extends Interactible
+
+@export var incubator_node: Node3D
+@export var typer: Control
+
+func _ready() -> void:
+	incubator_node.process_mode = Node.PROCESS_MODE_DISABLED
+	incubator_node.visible = false
+
+func interact() -> void:
+	typer.open()
+
+func proceed() -> void:
+	incubator_node.process_mode = Node.PROCESS_MODE_INHERIT
+	incubator_node.proceed()
+	incubator_node.visible = true
+	queue_free()
+	
+"
+
+[sub_resource type="BoxMesh" id="BoxMesh_ffgcb"]
+size = Vector3(3.5048828, 1.3729248, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dlaiq"]
+albedo_texture = ExtResource("2_4i3gw")
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ffgcb"]
+size = Vector3(3.5136719, 1.3797607, 1)
+
+[node name="MarbleSaying" type="CharacterBody3D" unique_id=1821046576]
+script = SubResource("GDScript_k35hg")
+metadata/_custom_type_script = "uid://dev6l0d1twujr"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1978767604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1864624, 0)
+mesh = SubResource("BoxMesh_ffgcb")
+surface_material_override/0 = SubResource("StandardMaterial3D_dlaiq")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1206191358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3745324, 0.50382745)
+text = "КОД   ИНКУБАТОРА: ПУСТЬ   СГИНЕТ   ВСЯКИЙ   ПОЗНАВШИЙ   СМЫСЛ   СИЯ   ПОСЛАНИЯ"
+font = ExtResource("3_k35hg")
+autowrap_mode = 2
+width = 489.03
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=650270841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18988037, 0)
+shape = SubResource("BoxShape3D_ffgcb")
+
+[node name="Message" type="Label3D" parent="." unique_id=1854394873]
+transform = Transform3D(0.71, 0, 0, 0, 0.71, 0, 0, 0, 0.71, 0, -0.33250764, 0.5791745)
+texture_filter = 0
+text = "Перевести [E]"
+script = ExtResource("3_alboe")

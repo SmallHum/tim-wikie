@@ -5,6 +5,7 @@ class_name MapTileUI
 @onready var texture_rect: TextureRect = $"TextureRect"
 @export var icon_texture: Texture2D
 @export var joined_sides_atlas: Texture2D
+@export var erasable: bool = true
 
 @export var neighbours: Array[MapTileUI] = [null, null, null, null, 
 											null, null, null, null]
@@ -43,6 +44,7 @@ func erase_animation() -> void:
 	await create_tween().tween_method(set_fade, 1.0, 0.0, 0.1).finished
 
 func draw_tile(tile_resource: TileResource, map_tile_converter: Node) -> void:
+	#if not erasable: return
 	if tile_resource == null:
 		return
 	if tile_resource.neighbour_tag == neighbour_tag:

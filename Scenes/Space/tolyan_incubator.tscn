@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://b8er2asw0p870"]
+
+[ext_resource type="ArrayMesh" uid="uid://bo4qyq55pnojv" path="res://Graphics/Space/big_incubator.obj" id="1_1v6xc"]
+[ext_resource type="Texture2D" uid="uid://mo7kvob3jn1f" path="res://Graphics/Space/Artifacts/cub_trans.png" id="2_8ryat"]
+[ext_resource type="PackedScene" uid="uid://celvu156lggq8" path="res://Scenes/Space/Entity/tolyan.tscn" id="3_1v6xc"]
+[ext_resource type="ArrayMesh" uid="uid://de22gnbve6kvw" path="res://Graphics/Space/tiny_incubator.obj" id="4_8ryat"]
+[ext_resource type="Script" uid="uid://gus1mjxrqsbm" path="res://Scripts/Space/interaction_message.gd" id="6_up71f"]
+[ext_resource type="FontFile" uid="uid://rdlv18a8t4s3" path="res://Graphics/SimvolicaCyrillic.ttf" id="7_2pg8d"]
+[ext_resource type="Texture2D" uid="uid://vt686j43ulu0" path="res://Graphics/Space/Artifacts/big_smoke.png" id="7_yoqvy"]
+[ext_resource type="AudioStream" uid="uid://dlqxkqdt48eei" path="res://Music/tolyan_speech.ogg" id="8_yoqvy"]
+
+[sub_resource type="GDScript" id="GDScript_drdnd"]
+resource_name = "tolyan_dialogue"
+script/source = "extends Dialogable
+
+@export var probka_node: Interactible
+@export var target_probka_position: Node3D
+
+@export var new_dialogues: Array[String]
+@export var new_audios: Array[AudioStream]
+
+@export var particles: GPUParticles3D
+
+@export var ambient_player: AudioStreamPlayer3D
+
+var reached: bool = false
+
+func final() -> void:
+	if reached: return
+	reached = true
+	probka_node.global_position = target_probka_position.global_position
+	dialogues = new_dialogues
+	audios = new_audios
+
+func proceed() -> void:
+	ambient_player.play()
+	particles.emitting = true
+	await get_tree().create_timer(1.2).timeout
+	particles.emitting = false
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3doey"]
+transparency = 4
+cull_mode = 2
+depth_draw_mode = 1
+albedo_texture = ExtResource("2_8ryat")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ffgcb"]
+size = Vector3(1, 1.1513062, 1.1171875)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_up71f"]
+size = Vector3(0.56933594, 0.632782, 0.58618164)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_76v2p"]
+specular_mode = 2
+albedo_texture = ExtResource("2_8ryat")
+
+[sub_resource type="GDScript" id="GDScript_up71f"]
+resource_name = "runic_duplicate"
+script/source = "extends Label3D
+
+@export var original: Label3D
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	text = original.text.to_upper()
+	visible = original.visible
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uv3ao"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.4509804)
+albedo_texture = ExtResource("7_yoqvy")
+heightmap_scale = 14.443
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+grow_amount = -0.516
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nktgc"]
+emission_shape_scale = Vector3(0.62, 0.675, 0.615)
+emission_shape = 1
+emission_sphere_radius = 1.0
+inherit_velocity_ratio = 0.302
+direction = Vector3(-1.555, 0, -1.14)
+spread = 91.552
+flatness = 1.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+gravity = Vector3(0, 0.325, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ryjey"]
+
+[node name="TolyanIncubator" type="CharacterBody3D" unique_id=323595382 node_paths=PackedStringArray("target_probka_position", "particles", "ambient_player", "dialogue_window", "player")]
+script = SubResource("GDScript_drdnd")
+target_probka_position = NodePath("Node3D")
+particles = NodePath("GPUParticles3D2")
+ambient_player = NodePath("AudioStreamPlayer3D2")
+dialogue_window = NodePath("Message2")
+player = NodePath("AudioStreamPlayer3D")
+dialogues = Array[String](["Ну что тебе, сгинуть после послания? Конечно нет! Вот. Все мы с вами люди, да? Вот.", "Ну, я вокруг да около ходить не буду, слушай, вот ты наверняка... вы же наверняка видели вот, труба торчит из земли и дышит.", "Труба. Это моя мать. Она свет не любит, её даже здесь слепило, даже потушенные факелы не помогали.", "И вот, она владеет подземельем этим по закону. Я в этом подземелье вообще с рождения самого и в случае,  если мама умрёт, то я, как старший выращенный в инкубаторе, по закону наследую это подземелье.", "Короче, ходить вокруг да около не буду, на пробку и сделай правильное дело, так скажем."])
+audios = Array[AudioStream]([null, null, null, null, null])
+metadata/_custom_type_script = "uid://dg06s34khfvy7"
+
+[node name="BigIncubator" type="MeshInstance3D" parent="." unique_id=1441610976]
+transform = Transform3D(0.535, 0, 0, 0, 0.39, 0, 0, 0, 0.39, 0.09048605, 0.36461508, -0.49208188)
+mesh = ExtResource("1_1v6xc")
+surface_material_override/0 = SubResource("StandardMaterial3D_3doey")
+
+[node name="tolyan" parent="." unique_id=211232619 instance=ExtResource("3_1v6xc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23516303, 0.5489147, -0.73698735)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=559472581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6986389, -0.5)
+shape = SubResource("BoxShape3D_ffgcb")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=542979329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46713495, 0.6986389, -1.7645888)
+shape = SubResource("BoxShape3D_ffgcb")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=444941275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3090006, 0.6986389, 0.9619719)
+shape = SubResource("BoxShape3D_ffgcb")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=767654912]
+transform = Transform3D(0.89318466, 0, -0.4496901, 0, 1, 0, 0.4496901, 0, 0.89318466, -0.719133, 0.36739433, 0.6590004)
+shape = SubResource("BoxShape3D_up71f")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=890783801]
+transform = Transform3D(0.60256785, 0, -0.7980677, 0, 1, 0, 0.7980677, 0, 0.60256785, -0.7246528, 0.36739433, -1.9231648)
+shape = SubResource("BoxShape3D_up71f")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=326831457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08228266, 0.7946024, 0.40867174)
+light_color = Color(0.7237834, 0.501524, 0.8813136, 1)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1408271436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08228266, 0.7946024, -1.4508152)
+light_color = Color(0.58535206, 0.54624575, 0.9767218, 1)
+
+[node name="TinyIncubator" type="MeshInstance3D" parent="." unique_id=1218908097]
+transform = Transform3D(0.38086933, 0, 0.33917332, 0, 0.51, 0, -0.33917332, 0, 0.38086933, -0.46054292, 0.51946354, -2.961711)
+mesh = ExtResource("4_8ryat")
+surface_material_override/0 = SubResource("StandardMaterial3D_76v2p")
+
+[node name="TinyIncubator2" type="MeshInstance3D" parent="." unique_id=919868857]
+transform = Transform3D(0.96387285, 0, -0.04662767, 0, 0.965, 0, 0.04662767, 0, 0.96387285, 2.1969173, 0.9617579, -2.8724236)
+mesh = ExtResource("4_8ryat")
+surface_material_override/0 = SubResource("StandardMaterial3D_76v2p")
+
+[node name="TinyIncubator3" type="MeshInstance3D" parent="." unique_id=1186024840]
+transform = Transform3D(0.21650958, 0, 0.46176142, 0, 0.51, 0, -0.46176142, 0, 0.21650958, -0.89693, 0.51946354, -0.37721866)
+mesh = ExtResource("4_8ryat")
+surface_material_override/0 = SubResource("StandardMaterial3D_76v2p")
+
+[node name="TinyIncubator4" type="MeshInstance3D" parent="." unique_id=473506756]
+transform = Transform3D(0.9043373, 0, 0.33674756, 0, 0.9649999, 0, -0.33674756, 0, 0.9043373, 1.5072255, 0.9617579, -0.7083499)
+mesh = ExtResource("4_8ryat")
+surface_material_override/0 = SubResource("StandardMaterial3D_76v2p")
+
+[node name="Message" type="Label3D" parent="." unique_id=909620519]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.770555, 0.12338808, -0.4064216)
+texture_filter = 0
+text = "Говорить [E]"
+script = ExtResource("6_up71f")
+
+[node name="Message2" type="Label3D" parent="." unique_id=745000604]
+transform = Transform3D(-1.9233012e-08, 0, -0.44, 0, 0.44, 0, 0.44, 0, -1.9233012e-08, -0.7095812, 1.2570558, -1.159808)
+texture_filter = 0
+text = "ТЕКСТ ДИАЛОГА fghhdfhfd fdh fh dhd hdhdf hfd hdf "
+outline_size = 6
+horizontal_alignment = 0
+vertical_alignment = 0
+line_spacing = -10.935
+autowrap_mode = 2
+width = 600.0
+
+[node name="Message3" type="Label3D" parent="." unique_id=412589307 node_paths=PackedStringArray("original")]
+transform = Transform3D(-1.9233012e-08, 0, -0.44, 0, 0.44, 0, 0.44, 0, -1.9233012e-08, -0.67471087, 1.2570558, -1.159808)
+texture_filter = 0
+modulate = Color(1, 1, 1, 0.27058825)
+outline_modulate = Color(0, 0, 0, 0)
+text = "ТЕКСТ ДИАЛОГА fghhdfhfd fdh fh dhd hdhdf hfd hdf "
+font = ExtResource("7_2pg8d")
+horizontal_alignment = 0
+vertical_alignment = 0
+line_spacing = -10.935
+autowrap_mode = 2
+width = 600.0
+script = SubResource("GDScript_up71f")
+original = NodePath("../Message2")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=575421915]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.15372294, 0.59647596, -0.4064216)
+
+[node name="Node3D" type="Node3D" parent="." unique_id=273252163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2815843, 0.10250282, -0.5127324)
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="." unique_id=494119132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65283644, -0.60222816)
+material_override = SubResource("StandardMaterial3D_uv3ao")
+emitting = false
+amount = 241
+process_material = SubResource("ParticleProcessMaterial_nktgc")
+draw_pass_1 = SubResource("QuadMesh_ryjey")
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="." unique_id=972311143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5426837, -0.46120805)
+stream = ExtResource("8_yoqvy")

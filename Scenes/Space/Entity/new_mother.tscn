@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bsu3ebw63ea1g"]
+
+[ext_resource type="Script" uid="uid://gus1mjxrqsbm" path="res://Scripts/Space/interaction_message.gd" id="3_annej"]
+
+[sub_resource type="GDScript" id="GDScript_7ewk0"]
+resource_name = "mom_interactible"
+script/source = "extends Interactible
+
+@export var probka_node: Node3D
+
+func interact() -> void:
+	probka_node.visible = true
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ffgcb"]
+size = Vector3(1, 0.50964355, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ffgcb"]
+size = Vector3(0.072265625, 0.44726563, 0.080322266)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dlaiq"]
+specular_mode = 2
+albedo_color = Color(0.56696045, 0.35836795, 0.29298913, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5fd0r"]
+size = Vector3(0.044921875, 0.083984375, 0.059570313)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n3j17"]
+specular_mode = 2
+albedo_color = Color(0.1767754, 0.09401765, 0.06952781, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j4vq8"]
+size = Vector3(0.12011719, 0.083984375, 0.13696289)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j4vq8"]
+specular_mode = 2
+albedo_color = Color(0.8, 0.64320004, 0.46400005, 1)
+
+[node name="Mother" type="CharacterBody3D" unique_id=330595171 node_paths=PackedStringArray("probka_node")]
+script = SubResource("GDScript_7ewk0")
+probka_node = NodePath("MeshInstance3D3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=686801635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24517822, 0)
+shape = SubResource("BoxShape3D_ffgcb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1824072942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27395487, 0)
+mesh = SubResource("BoxMesh_ffgcb")
+surface_material_override/0 = SubResource("StandardMaterial3D_dlaiq")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1532353728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08944094, 0)
+mesh = SubResource("BoxMesh_5fd0r")
+surface_material_override/0 = SubResource("StandardMaterial3D_n3j17")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1035154967]
+transform = Transform3D(1.175, 0, 0, 0, 1.175, 0, 0, 0, 1.175, 0, -0.066026464, 0)
+visible = false
+mesh = SubResource("BoxMesh_j4vq8")
+surface_material_override/0 = SubResource("StandardMaterial3D_j4vq8")
+
+[node name="Message" type="Label3D" parent="." unique_id=1384944924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.33250764, 0.34365892)
+texture_filter = 0
+text = "Вставить пробку [E]"
+script = ExtResource("3_annej")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1286626631]

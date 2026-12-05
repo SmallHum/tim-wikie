@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bjd738rnvhlca"]
+
+[ext_resource type="Texture2D" uid="uid://dtw4mcdi15kcf" path="res://Graphics/Space/Goblin/explosion.png" id="1_wpn83"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_difmh"]
+orientation = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gh8y6"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = ExtResource("1_wpn83")
+heightmap_scale = 14.443
+texture_filter = 0
+billboard_mode = 2
+billboard_keep_scale = true
+grow_amount = -0.516
+
+[sub_resource type="GDScript" id="GDScript_ffgcb"]
+resource_name = "explosion"
+script/source = "extends MeshInstance3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+var time: float = 1.0
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	time += delta
+	scale.x = (2.0 + sin(time*100)) / time * 2
+	scale.y = (2.0 + cos(time*100)) / time * 2
+	if time >= 3.5:
+		get_parent().queue_free()
+"
+
+[node name="ExplosionScene" type="Node3D" unique_id=1153215051]
+
+[node name="Standing" type="MeshInstance3D" parent="." unique_id=1163914848]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+mesh = SubResource("PlaneMesh_difmh")
+surface_material_override/0 = SubResource("StandardMaterial3D_gh8y6")
+script = SubResource("GDScript_ffgcb")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1846318890]
+light_color = Color(0.92, 0.8646467, 0.74520004, 1)

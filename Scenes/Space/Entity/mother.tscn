@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://p83iixm3p0do"]
+
+[ext_resource type="Script" uid="uid://dg06s34khfvy7" path="res://Scripts/Space/Entity/dialogable.gd" id="1_n3j17"]
+[ext_resource type="Script" uid="uid://gus1mjxrqsbm" path="res://Scripts/Space/interaction_message.gd" id="2_o5m1b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ffgcb"]
+size = Vector3(1, 0.50964355, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ffgcb"]
+size = Vector3(0.072265625, 0.44726563, 0.080322266)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dlaiq"]
+specular_mode = 2
+albedo_color = Color(0.56696045, 0.35836795, 0.29298913, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5fd0r"]
+size = Vector3(0.044921875, 0.083984375, 0.059570313)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n3j17"]
+specular_mode = 2
+albedo_color = Color(0.1767754, 0.09401765, 0.06952781, 1)
+
+[node name="Mother" type="CharacterBody3D" unique_id=330595171 node_paths=PackedStringArray("dialogue_window", "player")]
+script = ExtResource("1_n3j17")
+dialogue_window = NodePath("Message2")
+player = NodePath("AudioStreamPlayer3D")
+dialogues = Array[String](["..."])
+audios = Array[AudioStream]([null])
+description = "Говорить [E]"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=686801635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24517822, 0)
+shape = SubResource("BoxShape3D_ffgcb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1824072942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27395487, 0)
+mesh = SubResource("BoxMesh_ffgcb")
+surface_material_override/0 = SubResource("StandardMaterial3D_dlaiq")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1532353728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08944094, 0)
+mesh = SubResource("BoxMesh_5fd0r")
+surface_material_override/0 = SubResource("StandardMaterial3D_n3j17")
+
+[node name="Message" type="Label3D" parent="." unique_id=1384944924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.33250764, 0.34365892)
+texture_filter = 0
+text = "Говорить [E]"
+script = ExtResource("2_o5m1b")
+
+[node name="Message2" type="Label3D" parent="." unique_id=844263222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7533863, 0.79943395, 0.010760307)
+texture_filter = 0
+text = "ТЕКСТ ДИАЛОГА"
+horizontal_alignment = 0
+vertical_alignment = 0
+line_spacing = -10.935
+autowrap_mode = 2
+width = 324.0
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1286626631]

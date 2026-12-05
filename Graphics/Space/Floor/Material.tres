@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://t8epoxjm0jtk"]
+
+[ext_resource type="Texture2D" uid="uid://cxvjpjgxpr67v" path="res://Graphics/Space/Floor/floor.png" id="1_07d40"]
+
+[resource]
+specular_mode = 2
+albedo_texture = ExtResource("1_07d40")
+uv1_world_triplanar = true
+texture_filter = 2

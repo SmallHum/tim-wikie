@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c0pv24pfvalnh"]
+
+[ext_resource type="Script" uid="uid://bl677cnyf3co4" path="res://Scripts/Space/tile_space.gd" id="1_eioeq"]
+
+[node name="SpaceTilePrefab" type="Node3D" unique_id=163443336]
+script = ExtResource("1_eioeq")

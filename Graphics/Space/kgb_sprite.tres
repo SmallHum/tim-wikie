@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d0or108ls5jam"]
+
+[ext_resource type="Texture2D" uid="uid://dj7gisbnbgmdt" path="res://Graphics/Space/Goblin/гоблеееееен_наааа_мотоцииикле_1из8.png" id="1_1hkom"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_1hkom")
+heightmap_scale = 14.443
+texture_filter = 0
+billboard_mode = 2
+billboard_keep_scale = true
+grow_amount = -0.516

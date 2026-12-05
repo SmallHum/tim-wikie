@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://xhv26ehj1gsw"]
+
+[ext_resource type="Texture2D" uid="uid://53yl76jiw3iv" path="res://Graphics/Space/Wall/wall.png" id="1_douc0"]
+
+[resource]
+specular_mode = 2
+albedo_texture = ExtResource("1_douc0")
+uv1_offset = Vector3(0.333, 0.333, 0.333)
+uv1_world_triplanar = true
+texture_filter = 2

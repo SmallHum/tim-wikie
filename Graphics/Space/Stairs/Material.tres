@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dgac064s0a70i"]
+
+[ext_resource type="Texture2D" uid="uid://bm4bxllvv6dbt" path="res://Graphics/Space/Stairs/stairs.png" id="1_vptwj"]
+
+[resource]
+specular_mode = 2
+albedo_texture = ExtResource("1_vptwj")
+texture_filter = 2

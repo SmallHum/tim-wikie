@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://5jtq8pxhbgnu"]
+
+[ext_resource type="Script" uid="uid://gus1mjxrqsbm" path="res://Scripts/Space/interaction_message.gd" id="1_eiftw"]
+
+[sub_resource type="GDScript" id="GDScript_u0yix"]
+script/source = "extends Interactible
+
+@export var mom_node: Node3D
+@export var new_mom_scene: PackedScene
+
+func interact() -> void:
+	var new_mom = new_mom_scene.instantiate()
+	add_sibling(new_mom)
+	new_mom.global_transform = mom_node.global_transform
+	mom_node.queue_free()
+	queue_free()
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ffgcb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dlaiq"]
+albedo_color = Color(0.86, 0.71867335, 0.61060005, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ffgcb"]
+material = SubResource("StandardMaterial3D_dlaiq")
+top_radius = 0.25683594
+bottom_radius = 0.25683594
+height = 0.37695313
+radial_segments = 6
+
+[sub_resource type="GDScript" id="GDScript_1gbkg"]
+resource_name = "rotate"
+script/source = "extends MeshInstance3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	rotation.y += delta
+"
+
+[node name="Probka" type="CharacterBody3D" unique_id=1348795247]
+script = SubResource("GDScript_u0yix")
+description = "Подобрать [E]"
+metadata/_custom_type_script = "uid://dev6l0d1twujr"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=186248149]
+shape = SubResource("BoxShape3D_ffgcb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1729057432]
+transform = Transform3D(1, 0, 0, 0, 0.96188235, 0.27346382, 0, -0.27346382, 0.96188235, 0, -0.038134396, 0)
+mesh = SubResource("CylinderMesh_ffgcb")
+script = SubResource("GDScript_1gbkg")
+
+[node name="Message" type="Label3D" parent="." unique_id=465194967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5698529)
+texture_filter = 0
+text = "Подобрать [E]"
+script = ExtResource("1_eiftw")

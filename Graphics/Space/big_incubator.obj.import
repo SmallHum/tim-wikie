@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bo4qyq55pnojv"
+path="res://.godot/imported/big_incubator.obj-7dac88cf5902f19cdfd340f0b461d6cf.mesh"
+
+[deps]
+
+files=["res://.godot/imported/big_incubator.obj-7dac88cf5902f19cdfd340f0b461d6cf.mesh"]
+
+source_file="res://Graphics/Space/big_incubator.obj"
+dest_files=["res://.godot/imported/big_incubator.obj-7dac88cf5902f19cdfd340f0b461d6cf.mesh", "res://.godot/imported/big_incubator.obj-7dac88cf5902f19cdfd340f0b461d6cf.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

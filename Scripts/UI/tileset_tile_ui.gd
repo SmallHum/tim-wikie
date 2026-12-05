@@ -5,3 +5,4 @@ class_name TilesetTileUI
 @export var texture: Texture2D
 @onready var texture_rect: TextureRect = $"TextureRect"
 @export var joined_sides_atlas: Texture2D
+@export var erasable: bool

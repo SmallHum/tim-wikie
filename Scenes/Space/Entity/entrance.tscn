@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c25udx8qpdkjf"]
+
+[ext_resource type="ArrayMesh" uid="uid://c6xye10uwxko5" path="res://Graphics/Space/FirstLevelPreset/entrance.obj" id="1_5stja"]
+[ext_resource type="Script" uid="uid://gus1mjxrqsbm" path="res://Scripts/Space/interaction_message.gd" id="2_5a84b"]
+
+[sub_resource type="GDScript" id="GDScript_ffgcb"]
+resource_name = "entrance"
+script/source = "extends Interactible
+
+@export var next_scene: PackedScene
+
+func interact() -> void:
+	CurrentScene.instance.etalon_dungeon_resource = DungeonPreset.instance.ideal_map
+	CurrentScene.instance.player_dungeon_resource = DungeonUI.instance.dungeon_converter.pack()
+	CurrentScene.instance.switch_scene(next_scene)
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5stja"]
+size = Vector3(0.7871094, 0.7636719, 0.17944336)
+
+[node name="Entrance" type="CharacterBody3D" unique_id=1724157404]
+script = SubResource("GDScript_ffgcb")
+
+[node name="Entrance" type="MeshInstance3D" parent="." unique_id=2005026804]
+transform = Transform3D(0.345, 0, 0, 0, 0.265, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = ExtResource("1_5stja")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1462984914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11816406, 0)
+shape = SubResource("BoxShape3D_5stja")
+
+[node name="Message" type="Label3D" parent="." unique_id=267727614]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0.063486695)
+texture_filter = 0
+text = "Выйти [E]"
+script = ExtResource("2_5a84b")

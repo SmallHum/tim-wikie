@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://btv6kgj03qfys"]
+
+[ext_resource type="Script" uid="uid://6j8gb3uf7ff3" path="res://Scripts/Space/Entity/knight.gd" id="1_b3k0x"]
+[ext_resource type="Texture2D" uid="uid://cv1o310hwk54s" path="res://Graphics/Space/Knight/кадр рыцара0000.png" id="2_2dtuk"]
+[ext_resource type="PackedScene" uid="uid://batlceyfgyc01" path="res://Scenes/Space/Entity/knight_bullet.tscn" id="2_h1hl1"]
+[ext_resource type="Texture2D" uid="uid://bc7kgxe17k3h8" path="res://Graphics/Space/Knight/кадр рыцара0001.png" id="3_h1hl1"]
+[ext_resource type="Texture2D" uid="uid://2nybqejjkghi" path="res://Graphics/Space/Knight/кадр рыцара0002.png" id="4_punsb"]
+[ext_resource type="Texture2D" uid="uid://ci412ynexlpof" path="res://Graphics/Space/Knight/кадр рыцара0003.png" id="5_rxmv1"]
+[ext_resource type="Texture2D" uid="uid://dsse8tpcuptfw" path="res://Graphics/Space/Knight/кадр рыцара0004.png" id="6_2yyda"]
+[ext_resource type="Texture2D" uid="uid://h4s304qb5jab" path="res://Graphics/Space/Knight/кадр рыцара0005.png" id="7_b3k0x"]
+[ext_resource type="Texture2D" uid="uid://p1t3fqlmt13g" path="res://Graphics/Space/Knight/кадр рыцара0006.png" id="8_ifkmo"]
+[ext_resource type="Texture2D" uid="uid://cvenbjer673hy" path="res://Graphics/Space/Knight/кадр рыцара0007.png" id="9_wdm12"]
+[ext_resource type="Texture2D" uid="uid://ckoxf2sqv3230" path="res://Graphics/Space/Knight/кадр рыцара0008.png" id="10_sisac"]
+[ext_resource type="Texture2D" uid="uid://vt686j43ulu0" path="res://Graphics/Space/Artifacts/big_smoke.png" id="12_punsb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ffgcb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2dtuk")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_h1hl1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_punsb")
+}, {
+"duration": 1.8,
+"texture": ExtResource("5_rxmv1")
+}, {
+"duration": 2.2,
+"texture": ExtResource("6_2yyda")
+}, {
+"duration": 2.6,
+"texture": ExtResource("7_b3k0x")
+}, {
+"duration": 1.3,
+"texture": ExtResource("8_ifkmo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_wdm12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_sisac")
+}],
+"loop": 0,
+"name": &"throwing",
+"speed": 4.5
+}]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ffgcb"]
+radius = 0.5703125
+height = 3.3615417
+
+[sub_resource type="GDScript" id="GDScript_oxfcf"]
+resource_name = "knight_raycast"
+script/source = "extends RayCast3D
+
+func _process(delta: float) -> void:
+	global_rotation.y = 0
+	target_position = 1.1 * (get_viewport().get_camera_3d().global_position - global_position)
+	
+	var collider = get_collider()
+	if collider is Player and not get_parent().activated:
+		get_parent().activate()
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_punsb"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.4509804)
+albedo_texture = ExtResource("12_punsb")
+heightmap_scale = 14.443
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+grow_amount = -0.516
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4htk1"]
+emission_shape_scale = Vector3(0.62, 0.675, 0.615)
+emission_shape = 1
+emission_sphere_radius = 1.0
+gravity = Vector3(0, 0.325, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_7d556"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rxmv1"]
+emission_shape_scale = Vector3(0.62, 0.675, 0.615)
+emission_shape = 1
+emission_sphere_radius = 1.0
+inherit_velocity_ratio = 0.302
+direction = Vector3(0, 0, 0)
+spread = 91.552
+flatness = 1.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+gravity = Vector3(0, 0.325, 0)
+
+[node name="Knight" type="CharacterBody3D" unique_id=66488106 node_paths=PackedStringArray("sprite", "bullet_spawn_point", "passive_smoke", "active_smoke")]
+script = ExtResource("1_b3k0x")
+sprite = NodePath("AnimatedSprite3D")
+bullet_scene = ExtResource("2_h1hl1")
+bullet_spawn_point = NodePath("Node3D")
+passive_smoke = NodePath("GPUParticles3D")
+active_smoke = NodePath("GPUParticles3D2")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1967162150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52009284, 0)
+billboard = 2
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_ffgcb")
+animation = &"throwing"
+frame = 7
+frame_progress = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1757722369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.691452, 0)
+shape = SubResource("CapsuleShape3D_ffgcb")
+
+[node name="KnightRaycast" type="RayCast3D" parent="." unique_id=1190904539]
+target_position = Vector3(0, 0, 1.955)
+script = SubResource("GDScript_oxfcf")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1077843059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7586787, 0)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=86817928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8869135, 0)
+material_override = SubResource("StandardMaterial3D_punsb")
+amount_ratio = 0.1668
+process_material = SubResource("ParticleProcessMaterial_4htk1")
+draw_pass_1 = SubResource("QuadMesh_7d556")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="." unique_id=1968145664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8869135, 0)
+material_override = SubResource("StandardMaterial3D_punsb")
+emitting = false
+amount = 15
+process_material = SubResource("ParticleProcessMaterial_rxmv1")
+draw_pass_1 = SubResource("QuadMesh_7d556")

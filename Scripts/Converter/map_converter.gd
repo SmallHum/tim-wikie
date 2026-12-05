@@ -7,7 +7,17 @@ func unpack(map_resource: MapResource):
 	map_ui.refill(map_resource.size)
 	
 	for tile_position: Vector2i in map_resource.tiles:
-		map_tile_converter.unpack(map_resource.tiles[tile_position],map_ui.get_tile_ui(tile_position))
+		var map_tile_ui: MapTileUI = map_ui.get_tile_ui(tile_position)
+		if map_tile_ui == null: continue
+		map_tile_converter.unpack(map_resource.tiles[tile_position],map_tile_ui)
+		if not map_tile_ui.neighbour_tag.is_empty():
+			map_ui.first_non_empty = map_tile_ui
+	map_ui.bind_tiles()
+		
+	for tile_position: Vector2i in map_resource.tiles:
+		var map_tile_ui: MapTileUI = map_ui.get_tile_ui(tile_position)
+		if map_tile_ui == null: continue
+		map_tile_ui.update_neighbours()
 
 func pack() -> MapResource:
 	var result: MapResource = MapResource.new()

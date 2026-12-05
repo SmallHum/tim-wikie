@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://djvte0evjdcvn"]
+
+[ext_resource type="ArrayMesh" uid="uid://bndpyu1jdmuq5" path="res://Graphics/Space/FirstLevelPreset/bag.obj" id="1_4s8e0"]
+[ext_resource type="Texture2D" uid="uid://c65p6yrcgc8pf" path="res://Graphics/Space/Artifacts/bag.png" id="2_ohblt"]
+[ext_resource type="FontFile" uid="uid://rdlv18a8t4s3" path="res://Graphics/SimvolicaCyrillic.ttf" id="3_aoefa"]
+[ext_resource type="Texture2D" uid="uid://b65icm656rn5m" path="res://Graphics/Space/Artifacts/marble.jpg" id="4_ojx4f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ffgcb"]
+size = Vector3(1.9199219, 1.679142, 1.8476563)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tipq7"]
+specular_mode = 2
+albedo_texture = ExtResource("2_ohblt")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ffgcb"]
+size = Vector3(4.055664, 0.72924805, 3.8320313)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dlaiq"]
+albedo_texture = ExtResource("4_ojx4f")
+uv1_triplanar = true
+
+[node name="Kazan" type="StaticBody3D" unique_id=1344309107]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=258676002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0214214, 0)
+shape = SubResource("BoxShape3D_ffgcb")
+
+[node name="Kazan" type="MeshInstance3D" parent="." unique_id=1845322924]
+transform = Transform3D(0.495, 0, 0, 0, 0.56, 0, 0, 0, 0.395, 0, -0.76338553, 0)
+mesh = ExtResource("1_4s8e0")
+surface_material_override/0 = SubResource("StandardMaterial3D_tipq7")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=2014265557]
+transform = Transform3D(0.470133, 0, 0, 0, 1, 0, 0, 0, 0.4828054, 0, -1.5500491, 0)
+
+[node name="Label3D" type="Label3D" parent="Node3D" unique_id=423599136]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.6121113, 0, 0, 0, 0.9999999, 0, 0.004639983, 1.9189105)
+texture_filter = 0
+outline_modulate = Color(0, 0, 0, 0)
+text = "СУМКА"
+font = ExtResource("3_aoefa")
+font_size = 64
+
+[node name="Label3D2" type="Label3D" parent="Node3D" unique_id=731986737]
+transform = Transform3D(-4.371138e-08, 0, 0.9999999, 0, 0.6121113, 0, -0.9999999, 0, -4.371139e-08, 2.031708, 0.004639983, -0.08108924)
+texture_filter = 0
+outline_modulate = Color(0, 0, 0, 0)
+text = "СУМКА"
+font = ExtResource("3_aoefa")
+font_size = 64
+
+[node name="Label3D3" type="Label3D" parent="Node3D" unique_id=748072406]
+transform = Transform3D(-0.9999999, 0, -8.742276e-08, 0, 0.6121113, 0, 8.742278e-08, 0, -0.9999999, -0.010392666, 0.004639983, -1.9288025)
+texture_filter = 0
+outline_modulate = Color(0, 0, 0, 0)
+text = "СУМКА"
+font = ExtResource("3_aoefa")
+font_size = 64
+
+[node name="Label3D4" type="Label3D" parent="Node3D" unique_id=26532594]
+transform = Transform3D(1.3113416e-07, 0, -0.9999999, 0, 0.6121113, 0, 0.9999999, 0, 1.3113413e-07, -2.042101, 0.004639983, 0.07119785)
+texture_filter = 0
+outline_modulate = Color(0, 0, 0, 0)
+text = "СУМКА"
+font = ExtResource("3_aoefa")
+font_size = 64
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1927057790]
+mesh = SubResource("BoxMesh_ffgcb")
+surface_material_override/0 = SubResource("StandardMaterial3D_dlaiq")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1589593452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.102832675, 0)
+light_color = Color(0.9192735, 0.7210233, 0.66770095, 1)
+light_energy = 1.848
+omni_range = 8.816
+omni_attenuation = 2.212

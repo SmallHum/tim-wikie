@@ -10,10 +10,12 @@
 [ext_resource type="Texture2D" uid="uid://mcxch56m0c8j" path="res://Graphics/UI/Tile/map_tile_brick_wall_h_stair.png" id="8_loprr"]
 [ext_resource type="Texture2D" uid="uid://ro2rhtg1aj4l" path="res://Graphics/UI/Tile/icon_vertical_stairs.png" id="9_0lydb"]
 [ext_resource type="Texture2D" uid="uid://b7ukqufsbrvha" path="res://Graphics/UI/Tile/map_tile_brick_wall_v_stair.png" id="10_0lydb"]
+[ext_resource type="Texture2D" uid="uid://dgyeloy5ee8yk" path="res://Graphics/UI/Tile/icon_entrance.png" id="11_hpcyt"]
+[ext_resource type="Texture2D" uid="uid://k400u4alicbd" path="res://Graphics/UI/Tile/map_tile_entrance.png" id="12_i57n5"]
 
 [sub_resource type="Resource" id="Resource_ldp16"]
 script = ExtResource("1_0lydb")
-size = Vector2i(15, 15)
+size = Vector2i(64, 64)
 metadata/_custom_type_script = "uid://boimvs3c0274r"
 
 [sub_resource type="Resource" id="Resource_wtl8u"]
@@ -26,7 +28,7 @@ metadata/_custom_type_script = "uid://btfl6wvmpmxet"
 
 [sub_resource type="Resource" id="Resource_tdtix"]
 script = ExtResource("2_hpcyt")
-neighbour_tag = Array[int]([1, 3])
+neighbour_tag = Array[int]([1, 2, 3, 5])
 texture = ExtResource("6_uslrx")
 icon_texture = ExtResource("7_loprr")
 joined_sides_atlas = ExtResource("8_loprr")
@@ -34,14 +36,22 @@ metadata/_custom_type_script = "uid://btfl6wvmpmxet"
 
 [sub_resource type="Resource" id="Resource_0lydb"]
 script = ExtResource("2_hpcyt")
-neighbour_tag = Array[int]([1, 3])
+neighbour_tag = Array[int]([1, 2, 3, 4])
 texture = ExtResource("6_uslrx")
 icon_texture = ExtResource("9_0lydb")
 joined_sides_atlas = ExtResource("10_0lydb")
 metadata/_custom_type_script = "uid://btfl6wvmpmxet"
 
+[sub_resource type="Resource" id="Resource_rw8q5"]
+script = ExtResource("2_hpcyt")
+neighbour_tag = Array[int]([1, 6])
+texture = ExtResource("12_i57n5")
+icon_texture = ExtResource("11_hpcyt")
+erasable = false
+metadata/_custom_type_script = "uid://btfl6wvmpmxet"
+
 [resource]
 script = ExtResource("3_i57n5")
-tileset = Array[ExtResource("2_hpcyt")]([SubResource("Resource_wtl8u"), SubResource("Resource_tdtix"), SubResource("Resource_0lydb")])
+tileset = Array[ExtResource("2_hpcyt")]([SubResource("Resource_wtl8u"), SubResource("Resource_tdtix"), SubResource("Resource_0lydb"), SubResource("Resource_rw8q5")])
 map = SubResource("Resource_ldp16")
 metadata/_custom_type_script = "uid://dyw6s3vmeh3aq"

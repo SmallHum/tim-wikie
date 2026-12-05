@@ -10,7 +10,7 @@ class_name TilesetUI
 
 func refill(new_size: int) -> void:
 	for tile in list.get_children():
-		tile.queue_free()
+		tile.free()
 	for i in range(new_size):
 		var tileset_tile_ui: TilesetTileUI = tileset_tile_prefab.instantiate()
 		list.add_child(tileset_tile_ui)

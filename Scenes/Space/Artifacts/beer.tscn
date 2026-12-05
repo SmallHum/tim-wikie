@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cmwfi850heetc"]
+
+[ext_resource type="ArrayMesh" uid="uid://dhglqwcqk146b" path="res://Graphics/Space/FirstLevelPreset/beer.obj" id="1_p6d55"]
+[ext_resource type="FontFile" uid="uid://rdlv18a8t4s3" path="res://Graphics/SimvolicaCyrillic.ttf" id="2_p6d55"]
+[ext_resource type="Texture2D" uid="uid://c7ww6yo8l5yff" path="res://Graphics/Space/Artifacts/kruzhka.png" id="2_pn0p4"]
+[ext_resource type="Texture2D" uid="uid://b65icm656rn5m" path="res://Graphics/Space/Artifacts/marble.jpg" id="3_pn0p4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ffgcb"]
+size = Vector3(1.3596191, 1.679142, 1.6794434)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bhemm"]
+specular_mode = 2
+albedo_texture = ExtResource("2_pn0p4")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ffgcb"]
+size = Vector3(4.055664, 0.72924805, 3.8320313)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dlaiq"]
+albedo_texture = ExtResource("3_pn0p4")
+uv1_triplanar = true
+
+[node name="Kazan" type="StaticBody3D" unique_id=1344309107]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=258676002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0214214, 0)
+shape = SubResource("BoxShape3D_ffgcb")
+
+[node name="Kazan" type="MeshInstance3D" parent="." unique_id=1845322924]
+transform = Transform3D(0.56, 0, 0, 0, 0.56, 0, 0, 0, 0.56, 0, -0.7466645, 0)
+mesh = ExtResource("1_p6d55")
+surface_material_override/0 = SubResource("StandardMaterial3D_bhemm")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=2014265557]
+transform = Transform3D(0.33213234, 0, 0, 0, 1, 0, 0, 0, 0.42592898, 0, -1.5500491, 0)
+
+[node name="Label3D" type="Label3D" parent="Node3D" unique_id=423599136]
+transform = Transform3D(2.7822835, 0, 0, 0, 1, 0, 0, 0, 1, 0.009261337, 0.12963808, 1.9189107)
+texture_filter = 0
+outline_modulate = Color(0, 0, 0, 0)
+text = "ПИВО"
+font = ExtResource("2_p6d55")
+font_size = 64
+
+[node name="Label3D2" type="Label3D" parent="Node3D" unique_id=731986737]
+transform = Transform3D(-1.0738935e-07, 0, 1.0000001, 0, 1, 0, -2.4567816, 0, -4.371139e-08, 2.0317082, 0.12963808, -0.19201382)
+texture_filter = 0
+outline_modulate = Color(0, 0, 0, 0)
+text = "ПИВО"
+font = ExtResource("2_p6d55")
+font_size = 64
+
+[node name="Label3D3" type="Label3D" parent="Node3D" unique_id=748072406]
+transform = Transform3D(-2.7822835, 0, -8.7422805e-08, 0, 1, 0, 2.4323492e-07, 0, -1.0000002, -0.019654004, 0.12963808, -1.9288026)
+texture_filter = 0
+outline_modulate = Color(0, 0, 0, 0)
+text = "ПИВО"
+font = ExtResource("2_p6d55")
+font_size = 64
+
+[node name="Label3D4" type="Label3D" parent="Node3D" unique_id=26532594]
+transform = Transform3D(3.22168e-07, 0, -1.0000001, 0, 1, 0, 2.4567816, 0, 1.3113419e-07, -2.0421011, 0.12963808, 0.18212242)
+texture_filter = 0
+outline_modulate = Color(0, 0, 0, 0)
+text = "ПИВО"
+font = ExtResource("2_p6d55")
+font_size = 64
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1927057790]
+transform = Transform3D(0.99999803, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+mesh = SubResource("BoxMesh_ffgcb")
+surface_material_override/0 = SubResource("StandardMaterial3D_dlaiq")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=729164630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35865784, 0)
+light_color = Color(0.6303587, 0.7363566, 0.96197563, 1)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1026531644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6158248, 0.35865784, 1.6193227)
+light_color = Color(0.8960942, 0.69395113, 0.49265432, 1)
+light_energy = 1.848
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1743980201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5741565, -0.73168707, -1.7766595)
+light_color = Color(0.6813009, 0.71847975, 0.9743175, 1)
+light_energy = 1.848

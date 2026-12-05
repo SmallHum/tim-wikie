@@ -1,0 +1,440 @@
+[gd_scene format=3 uid="uid://bbkgp8rfb66s8"]
+
+[ext_resource type="Script" uid="uid://dxs1kpmmvwaae" path="res://Scripts/Space/tile_space_tag_library.gd" id="1_k5y65"]
+[ext_resource type="Script" uid="uid://beupr6cwwgem6" path="res://Scripts/Converter/map_space_converter.gd" id="1_sx0eq"]
+[ext_resource type="Script" uid="uid://d2ow5n4xhar64" path="res://Scenes/Space/test_script.gd" id="1_xk0ni"]
+[ext_resource type="Resource" uid="uid://13uyxpooic8o" path="res://Resources/3dtest.tres" id="2_j580m"]
+[ext_resource type="Script" uid="uid://cgxgibmegqd2" path="res://Scripts/Converter/tile_space_converter.gd" id="2_uh5l4"]
+[ext_resource type="Script" uid="uid://df2jceu14348x" path="res://Scripts/Space/tile_model_getter_regular.gd" id="2_waxke"]
+[ext_resource type="Script" uid="uid://bht7jbu0lv840" path="res://Scripts/Space/tile_model_getter_blob.gd" id="4_bqk2u"]
+[ext_resource type="ArrayMesh" uid="uid://crfuq7s6oe2k1" path="res://Graphics/Space/Wall/0.obj" id="5_nwf4v"]
+[ext_resource type="Script" uid="uid://dfdofbmmej0ke" path="res://Scripts/Space/map_space.gd" id="5_uh5l4"]
+[ext_resource type="PackedScene" uid="uid://c0pv24pfvalnh" path="res://Scenes/Space/space_tile_prefab.tscn" id="6_cir4a"]
+[ext_resource type="ArrayMesh" uid="uid://bvygbby1f35d6" path="res://Graphics/Space/Wall/1.obj" id="6_myo8o"]
+[ext_resource type="ArrayMesh" uid="uid://n2ww80tam6ff" path="res://Graphics/Space/Wall/2.obj" id="7_4jp3p"]
+[ext_resource type="Material" uid="uid://xhv26ehj1gsw" path="res://Graphics/Space/Wall/Material.tres" id="8_p6xux"]
+[ext_resource type="ArrayMesh" uid="uid://cnyks1vpdwhf8" path="res://Graphics/Space/Wall/3.obj" id="8_vcqvk"]
+[ext_resource type="ArrayMesh" uid="uid://dqidg2hthd65j" path="res://Graphics/Space/Wall/4.obj" id="9_ymifo"]
+[ext_resource type="ArrayMesh" uid="uid://dyd538m7sp3hb" path="res://Graphics/Space/Wall/5.obj" id="10_qy3uq"]
+[ext_resource type="ArrayMesh" uid="uid://d3gdl78k5b4w8" path="res://Graphics/Space/Wall/6.obj" id="11_063gi"]
+[ext_resource type="ArrayMesh" uid="uid://b8r8c2nbow6vf" path="res://Graphics/Space/Wall/7.obj" id="12_qy3uq"]
+[ext_resource type="ArrayMesh" uid="uid://b2sfuppru8xuq" path="res://Graphics/Space/Wall/12.obj" id="13_063gi"]
+[ext_resource type="ArrayMesh" uid="uid://t37t8ar6u7sr" path="res://Graphics/Space/Wall/11.obj" id="14_6bqfb"]
+[ext_resource type="ArrayMesh" uid="uid://by51qm87fdffe" path="res://Graphics/Space/Wall/9.obj" id="15_6jf3p"]
+[ext_resource type="ArrayMesh" uid="uid://dml2roxsj33fc" path="res://Graphics/Space/Wall/10.obj" id="16_5p0kw"]
+[ext_resource type="ArrayMesh" uid="uid://b46urceo4vb8n" path="res://Graphics/Space/Wall/8.obj" id="17_85rj3"]
+[ext_resource type="ArrayMesh" uid="uid://cug718jbshpwb" path="res://Graphics/Space/Stairs/0.obj" id="20_j580m"]
+[ext_resource type="Script" uid="uid://cx5lvadeax1ik" path="res://Scripts/Space/Debug/noclip_fly.gd" id="23_j580m"]
+
+[node name="DungeonSpace" type="Node3D" unique_id=874266012 node_paths=PackedStringArray("map_space_converter")]
+script = ExtResource("1_xk0ni")
+dungeon_resource = ExtResource("2_j580m")
+map_space_converter = NodePath("MapSpaceConverter")
+
+[node name="MapSpaceConverter" type="Node" parent="." unique_id=987279795]
+script = ExtResource("1_sx0eq")
+
+[node name="TileSpaceConverter" type="Node" parent="." unique_id=1724857863]
+script = ExtResource("2_uh5l4")
+
+[node name="Library" type="Node3D" parent="." unique_id=1319615960 node_paths=PackedStringArray("tile_model_getters")]
+script = ExtResource("1_k5y65")
+tile_model_getters = {
+2: NodePath("BrickWall"),
+4: NodePath("StairsVertical"),
+5: NodePath("StairsHorizontal")
+}
+
+[node name="BrickWall" type="Node3D" parent="Library" unique_id=10306211]
+script = ExtResource("4_bqk2u")
+
+[node name="Node3D" type="Node3D" parent="Library/BrickWall" unique_id=2100856554]
+visible = false
+
+[node name="0" type="MeshInstance3D" parent="Library/BrickWall/Node3D" unique_id=1328233753]
+mesh = ExtResource("5_nwf4v")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D2" type="Node3D" parent="Library/BrickWall" unique_id=913677725]
+visible = false
+
+[node name="1" type="MeshInstance3D" parent="Library/BrickWall/Node3D2" unique_id=1918588901]
+mesh = ExtResource("6_myo8o")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D3" type="Node3D" parent="Library/BrickWall" unique_id=779230111]
+visible = false
+
+[node name="1" type="MeshInstance3D" parent="Library/BrickWall/Node3D3" unique_id=534064380]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("6_myo8o")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D4" type="Node3D" parent="Library/BrickWall" unique_id=1345032429]
+visible = false
+
+[node name="2" type="MeshInstance3D" parent="Library/BrickWall/Node3D4" unique_id=1109097351]
+mesh = ExtResource("7_4jp3p")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D5" type="Node3D" parent="Library/BrickWall" unique_id=1775805563]
+visible = false
+
+[node name="3" type="MeshInstance3D" parent="Library/BrickWall/Node3D5" unique_id=1029804353]
+mesh = ExtResource("8_vcqvk")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D6" type="Node3D" parent="Library/BrickWall" unique_id=1712582637]
+visible = false
+
+[node name="1" type="MeshInstance3D" parent="Library/BrickWall/Node3D6" unique_id=948987706]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+mesh = ExtResource("6_myo8o")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D7" type="Node3D" parent="Library/BrickWall" unique_id=2132867799]
+visible = false
+
+[node name="4" type="MeshInstance3D" parent="Library/BrickWall/Node3D7" unique_id=2143567603]
+mesh = ExtResource("9_ymifo")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D8" type="Node3D" parent="Library/BrickWall" unique_id=2018998672]
+visible = false
+
+[node name="2" type="MeshInstance3D" parent="Library/BrickWall/Node3D8" unique_id=2036334642]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("7_4jp3p")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D9" type="Node3D" parent="Library/BrickWall" unique_id=365863535]
+visible = false
+
+[node name="5" type="MeshInstance3D" parent="Library/BrickWall/Node3D9" unique_id=1096901513]
+mesh = ExtResource("10_qy3uq")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D10" type="Node3D" parent="Library/BrickWall" unique_id=581151548]
+visible = false
+
+[node name="6" type="MeshInstance3D" parent="Library/BrickWall/Node3D10" unique_id=393533894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+mesh = ExtResource("11_063gi")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D11" type="Node3D" parent="Library/BrickWall" unique_id=672721280]
+visible = false
+
+[node name="3" type="MeshInstance3D" parent="Library/BrickWall/Node3D11" unique_id=684158283]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("8_vcqvk")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D12" type="Node3D" parent="Library/BrickWall" unique_id=472845363]
+visible = false
+
+[node name="6" type="MeshInstance3D" parent="Library/BrickWall/Node3D12" unique_id=1733803214]
+mesh = ExtResource("11_063gi")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D13" type="Node3D" parent="Library/BrickWall" unique_id=31075977]
+visible = false
+
+[node name="7" type="MeshInstance3D" parent="Library/BrickWall/Node3D13" unique_id=1424340904]
+mesh = ExtResource("12_qy3uq")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D14" type="Node3D" parent="Library/BrickWall" unique_id=229916847]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+visible = false
+
+[node name="1" type="MeshInstance3D" parent="Library/BrickWall/Node3D14" unique_id=2034463454]
+mesh = ExtResource("6_myo8o")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D15" type="Node3D" parent="Library/BrickWall" unique_id=174774122]
+visible = false
+
+[node name="2" type="MeshInstance3D" parent="Library/BrickWall/Node3D15" unique_id=1480052081]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("7_4jp3p")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D16" type="Node3D" parent="Library/BrickWall" unique_id=1952293023]
+visible = false
+
+[node name="3" type="MeshInstance3D" parent="Library/BrickWall/Node3D16" unique_id=1464010904]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("8_vcqvk")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D17" type="Node3D" parent="Library/BrickWall" unique_id=1553870755]
+visible = false
+
+[node name="4" type="MeshInstance3D" parent="Library/BrickWall/Node3D17" unique_id=1665042230]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("9_ymifo")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D18" type="Node3D" parent="Library/BrickWall" unique_id=506174266]
+visible = false
+
+[node name="5" type="MeshInstance3D" parent="Library/BrickWall/Node3D18" unique_id=117224088]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("10_qy3uq")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D19" type="Node3D" parent="Library/BrickWall" unique_id=689757177]
+visible = false
+
+[node name="6" type="MeshInstance3D" parent="Library/BrickWall/Node3D19" unique_id=1448507070]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, -1, 0, 4.371139e-08, 0, 0, 0)
+mesh = ExtResource("11_063gi")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D20" type="Node3D" parent="Library/BrickWall" unique_id=2114086673]
+visible = false
+
+[node name="6" type="MeshInstance3D" parent="Library/BrickWall/Node3D20" unique_id=1104775647]
+transform = Transform3D(-4.371139e-08, -3.821371e-15, 1, -8.742278e-08, 1, 0, -1, -8.742278e-08, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("11_063gi")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D21" type="Node3D" parent="Library/BrickWall" unique_id=432562649]
+visible = false
+
+[node name="7" type="MeshInstance3D" parent="Library/BrickWall/Node3D21" unique_id=1667815628]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("12_qy3uq")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D22" type="Node3D" parent="Library/BrickWall" unique_id=2024441877]
+visible = false
+
+[node name="2" type="MeshInstance3D" parent="Library/BrickWall/Node3D22" unique_id=2081470930]
+transform = Transform3D(-1, 0, 0, 0, 1, 8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0)
+mesh = ExtResource("7_4jp3p")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D23" type="Node3D" parent="Library/BrickWall" unique_id=648963137]
+visible = false
+
+[node name="5" type="MeshInstance3D" parent="Library/BrickWall/Node3D23" unique_id=1852673762]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("10_qy3uq")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D24" type="Node3D" parent="Library/BrickWall" unique_id=91148016]
+visible = false
+
+[node name="6" type="MeshInstance3D" parent="Library/BrickWall/Node3D24" unique_id=1799913371]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+mesh = ExtResource("11_063gi")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D25" type="Node3D" parent="Library/BrickWall" unique_id=1653204835]
+visible = false
+
+[node name="5" type="MeshInstance3D" parent="Library/BrickWall/Node3D25" unique_id=1979381300]
+transform = Transform3D(4.371139e-08, 0, 1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("10_qy3uq")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D26" type="Node3D" parent="Library/BrickWall" unique_id=1304440674]
+visible = false
+
+[node name="12" type="MeshInstance3D" parent="Library/BrickWall/Node3D26" unique_id=344776901]
+mesh = ExtResource("13_063gi")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D27" type="Node3D" parent="Library/BrickWall" unique_id=492881472]
+visible = false
+
+[node name="11" type="MeshInstance3D" parent="Library/BrickWall/Node3D27" unique_id=800476599]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+mesh = ExtResource("14_6bqfb")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D28" type="Node3D" parent="Library/BrickWall" unique_id=346531056]
+visible = false
+
+[node name="11" type="MeshInstance3D" parent="Library/BrickWall/Node3D28" unique_id=1025971140]
+transform = Transform3D(1, 0, 1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, 0)
+mesh = ExtResource("14_6bqfb")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D29" type="Node3D" parent="Library/BrickWall" unique_id=1218249854]
+visible = false
+
+[node name="9" type="MeshInstance3D" parent="Library/BrickWall/Node3D29" unique_id=1185508360]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("15_6jf3p")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D30" type="Node3D" parent="Library/BrickWall" unique_id=1934976451]
+visible = false
+
+[node name="6" type="MeshInstance3D" parent="Library/BrickWall/Node3D30" unique_id=826925496]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("11_063gi")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D31" type="Node3D" parent="Library/BrickWall" unique_id=190282156]
+visible = false
+
+[node name="11" type="MeshInstance3D" parent="Library/BrickWall/Node3D31" unique_id=184572854]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0, 0, 0)
+mesh = ExtResource("14_6bqfb")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D32" type="Node3D" parent="Library/BrickWall" unique_id=1602780879]
+visible = false
+
+[node name="10" type="MeshInstance3D" parent="Library/BrickWall/Node3D32" unique_id=1077838882]
+mesh = ExtResource("16_5p0kw")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D33" type="Node3D" parent="Library/BrickWall" unique_id=123743821]
+visible = false
+
+[node name="9" type="MeshInstance3D" parent="Library/BrickWall/Node3D33" unique_id=525044]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+mesh = ExtResource("15_6jf3p")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D34" type="Node3D" parent="Library/BrickWall" unique_id=2015924844]
+visible = false
+
+[node name="8" type="MeshInstance3D" parent="Library/BrickWall/Node3D34" unique_id=1595308551]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+mesh = ExtResource("17_85rj3")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D35" type="Node3D" parent="Library/BrickWall" unique_id=2122264624]
+visible = false
+
+[node name="3" type="MeshInstance3D" parent="Library/BrickWall/Node3D35" unique_id=1796164000]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+mesh = ExtResource("8_vcqvk")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D36" type="Node3D" parent="Library/BrickWall" unique_id=147477134]
+visible = false
+
+[node name="6" type="MeshInstance3D" parent="Library/BrickWall/Node3D36" unique_id=1437612397]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("11_063gi")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D37" type="Node3D" parent="Library/BrickWall" unique_id=1065145443]
+visible = false
+
+[node name="7" type="MeshInstance3D" parent="Library/BrickWall/Node3D37" unique_id=927977950]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+mesh = ExtResource("12_qy3uq")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D38" type="Node3D" parent="Library/BrickWall" unique_id=2014003784]
+visible = false
+
+[node name="6" type="MeshInstance3D" parent="Library/BrickWall/Node3D38" unique_id=507563956]
+transform = Transform3D(7.54979e-08, 6.600236e-15, -1, -8.742278e-08, 1, 0, 1, 8.742278e-08, 7.54979e-08, 0, 0, 0)
+mesh = ExtResource("11_063gi")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D39" type="Node3D" parent="Library/BrickWall" unique_id=735759602]
+visible = false
+
+[node name="11" type="MeshInstance3D" parent="Library/BrickWall/Node3D39" unique_id=1216696685]
+transform = Transform3D(-2.1855695e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855695e-07, 0, 0, 0)
+mesh = ExtResource("14_6bqfb")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D40" type="Node3D" parent="Library/BrickWall" unique_id=1410465734]
+visible = false
+
+[node name="9" type="MeshInstance3D" parent="Library/BrickWall/Node3D40" unique_id=1042238859]
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 0, 0, 0)
+mesh = ExtResource("15_6jf3p")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D41" type="Node3D" parent="Library/BrickWall" unique_id=1738767534]
+visible = false
+
+[node name="10" type="MeshInstance3D" parent="Library/BrickWall/Node3D41" unique_id=1564881450]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("16_5p0kw")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D42" type="Node3D" parent="Library/BrickWall" unique_id=1348057334]
+visible = false
+
+[node name="8" type="MeshInstance3D" parent="Library/BrickWall/Node3D42" unique_id=1830876640]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0, 0, 0)
+mesh = ExtResource("17_85rj3")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D43" type="Node3D" parent="Library/BrickWall" unique_id=2078225198]
+visible = false
+
+[node name="7" type="MeshInstance3D" parent="Library/BrickWall/Node3D43" unique_id=1539648066]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0, 0, 0)
+mesh = ExtResource("12_qy3uq")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D44" type="Node3D" parent="Library/BrickWall" unique_id=1500714411]
+visible = false
+
+[node name="9" type="MeshInstance3D" parent="Library/BrickWall/Node3D44" unique_id=920588978]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 0, 0, 0)
+mesh = ExtResource("15_6jf3p")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D45" type="Node3D" parent="Library/BrickWall" unique_id=583786256]
+visible = false
+
+[node name="8" type="MeshInstance3D" parent="Library/BrickWall/Node3D45" unique_id=424933157]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 0, 0, 0)
+mesh = ExtResource("17_85rj3")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D46" type="Node3D" parent="Library/BrickWall" unique_id=760969430]
+visible = false
+
+[node name="8" type="MeshInstance3D" parent="Library/BrickWall/Node3D46" unique_id=141884822]
+transform = Transform3D(-1.6292067e-07, 0, 1, 0, 1, 0, -1, 0, -1.6292067e-07, 0, 0, 0)
+mesh = ExtResource("17_85rj3")
+surface_material_override/0 = ExtResource("8_p6xux")
+
+[node name="Node3D47" type="Node3D" parent="Library/BrickWall" unique_id=1266996751]
+
+[node name="Node3D48" type="Node3D" parent="Library/BrickWall" unique_id=911838434]
+
+[node name="StairsVertical" type="Node3D" parent="Library" unique_id=1732583195]
+script = ExtResource("2_waxke")
+
+[node name="0" type="MeshInstance3D" parent="Library/StairsVertical" unique_id=1526021637]
+visible = false
+mesh = ExtResource("20_j580m")
+
+[node name="StairsHorizontal" type="Node3D" parent="Library" unique_id=1141002103]
+script = ExtResource("2_waxke")
+
+[node name="0" type="MeshInstance3D" parent="Library/StairsHorizontal" unique_id=1073195690]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+visible = false
+mesh = ExtResource("20_j580m")
+
+[node name="MapSpace" type="Node3D" parent="." unique_id=701384958]
+script = ExtResource("5_uh5l4")
+space_tile_prefab = ExtResource("6_cir4a")
+tile_unit_size = 6.0
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1101864934]
+script = ExtResource("23_j580m")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=597454033]
+current = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=143431550]
+transform = Transform3D(0.8688278, 0.38964474, -0.30547526, 0, 0.6169793, 0.7869794, 0.4951143, -0.68374956, 0.53604877, 0, 0, 0)

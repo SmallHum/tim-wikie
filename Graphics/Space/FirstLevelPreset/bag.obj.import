@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bndpyu1jdmuq5"
+path="res://.godot/imported/bag.obj-f7502fc7b57e0f0ee43c6828cf90713d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/bag.obj-f7502fc7b57e0f0ee43c6828cf90713d.mesh"]
+
+source_file="res://Graphics/Space/FirstLevelPreset/bag.obj"
+dest_files=["res://.godot/imported/bag.obj-f7502fc7b57e0f0ee43c6828cf90713d.mesh", "res://.godot/imported/bag.obj-f7502fc7b57e0f0ee43c6828cf90713d.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

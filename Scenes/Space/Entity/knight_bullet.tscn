@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://batlceyfgyc01"]
+
+[sub_resource type="GDScript" id="GDScript_4htk1"]
+script/source = "extends CharacterBody3D
+
+var ricoshets: int = 0
+const SPEED: float = 75
+
+func shoot(dir: Vector2) -> void:
+	velocity.x = dir.x*SPEED
+	velocity.z = dir.y*SPEED
+
+var bounce_timer: float = 0
+func _physics_process(delta: float) -> void:
+	if bounce_timer > 0:
+		bounce_timer -= delta
+		return
+
+	var collision = move_and_collide(velocity * delta)
+	if collision:
+		var collider = collision.get_collider()
+		if collider is Player:
+			collider.take_damage(2)
+			queue_free()
+		ricoshets += 1
+		bounce_timer = 0.01
+		velocity = velocity.bounce(collision.get_normal())
+		if ricoshets > 16:
+			queue_free()
+		
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4htk1"]
+size = Vector3(0.31152344, 0.45703125, 0.6220703)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v36th"]
+size = Vector3(0.32006836, 0.38110352, 0.61621094)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7d556"]
+shading_mode = 0
+albedo_color = Color(0.74, 0.35372004, 0.0962, 1)
+
+[node name="KnightBullet" type="CharacterBody3D" unique_id=2082176976]
+script = SubResource("GDScript_4htk1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1213495222]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("BoxShape3D_4htk1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1525509511]
+transform = Transform3D(0.47754395, 0, 0, 0, 0.49503654, 0, 0, 0, 0.4572363, 0, 0, 0)
+mesh = SubResource("BoxMesh_v36th")
+surface_material_override/0 = SubResource("StandardMaterial3D_7d556")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1745294658]
+light_color = Color(1, 0.467, 0.22000003, 1)
+omni_range = 0.755

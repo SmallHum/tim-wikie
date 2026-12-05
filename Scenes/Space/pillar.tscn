@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://26330qm2dxch"]
+
+[ext_resource type="Texture2D" uid="uid://c63uf2fomh1yc" path="res://Graphics/Space/Artifacts/column2.png" id="1_6s1c7"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ffgcb"]
+height = 4.0
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dlaiq"]
+specular_mode = 2
+albedo_texture = ExtResource("1_6s1c7")
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3lbfc"]
+top_radius = 0.6088867
+bottom_radius = 0.6088867
+height = 0.15612793
+radial_segments = 8
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ffgcb"]
+height = 3.7451172
+
+[node name="Pillar" type="Node3D" unique_id=1726333949]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1213567422]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1612760810]
+mesh = SubResource("CylinderMesh_ffgcb")
+surface_material_override/0 = SubResource("StandardMaterial3D_dlaiq")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D" unique_id=556058302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.921936, 0)
+mesh = SubResource("CylinderMesh_3lbfc")
+surface_material_override/0 = SubResource("StandardMaterial3D_dlaiq")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="StaticBody3D" unique_id=1566713900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9262681, 0)
+mesh = SubResource("CylinderMesh_3lbfc")
+surface_material_override/0 = SubResource("StandardMaterial3D_dlaiq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=18376725]
+shape = SubResource("CylinderShape3D_ffgcb")

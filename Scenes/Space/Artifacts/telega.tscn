@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bdn21wkhed0s"]
+
+[ext_resource type="ArrayMesh" uid="uid://4v6n8oye20ix" path="res://Graphics/Space/FirstLevelPreset/telega.obj" id="1_tak8l"]
+[ext_resource type="Texture2D" uid="uid://y6tlwxe872ui" path="res://Graphics/Space/Artifacts/ayapokavtelegeposizhu.png" id="2_urddn"]
+[ext_resource type="FontFile" uid="uid://rdlv18a8t4s3" path="res://Graphics/SimvolicaCyrillic.ttf" id="3_euu1a"]
+[ext_resource type="Texture2D" uid="uid://b65icm656rn5m" path="res://Graphics/Space/Artifacts/marble.jpg" id="4_id7wy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ffgcb"]
+size = Vector3(2.814209, 1.3901906, 2.5107422)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bhemm"]
+specular_mode = 2
+albedo_texture = ExtResource("2_urddn")
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ffgcb"]
+size = Vector3(4.055664, 0.72924805, 3.8320313)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dlaiq"]
+albedo_texture = ExtResource("4_id7wy")
+uv1_triplanar = true
+
+[node name="Kazan" type="StaticBody3D" unique_id=1344309107]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=258676002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9634254, 0)
+shape = SubResource("BoxShape3D_ffgcb")
+
+[node name="Kazan" type="MeshInstance3D" parent="." unique_id=1845322924]
+transform = Transform3D(0.475, 0, 0, 0, 0.475, 0, 0, 0, 0.475, 0.44769776, -1.0776613, 0)
+mesh = ExtResource("1_tak8l")
+surface_material_override/0 = SubResource("StandardMaterial3D_bhemm")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=2014265557]
+transform = Transform3D(0.69840896, 0, 0, 0, 0.30156142, 0, 0, 0, 0.6570966, 0, -1.5500491, 0)
+
+[node name="Label3D" type="Label3D" parent="Node3D" unique_id=423599136]
+transform = Transform3D(0.82030374, 0, 0, 0, 1.4311708, 0, 0, 0, 0.9999997, -0.0009337611, -0.014877796, 1.9189104)
+texture_filter = 0
+outline_modulate = Color(0, 0, 0, 0)
+text = "ТЕЛЕГА"
+font = ExtResource("3_euu1a")
+font_size = 64
+
+[node name="Label3D2" type="Label3D" parent="Node3D" unique_id=731986737]
+transform = Transform3D(-4.18296e-08, 0, 0.9999999, 0, 1.4311708, 0, -0.9569495, 0, -4.3711378e-08, 2.0317078, -0.014877796, -0.07781125)
+texture_filter = 0
+outline_modulate = Color(0, 0, 0, 0)
+text = "ТЕЛЕГА"
+font = ExtResource("3_euu1a")
+font_size = 64
+
+[node name="Label3D3" type="Label3D" parent="Node3D" unique_id=748072406]
+transform = Transform3D(-0.82030374, 0, -8.7422784e-08, 0, 1.4311708, 0, 7.171321e-08, 0, -0.9999998, -0.009458902, -0.014877796, -1.928802)
+texture_filter = 0
+outline_modulate = Color(0, 0, 0, 0)
+text = "ТЕЛЕГА"
+font = ExtResource("3_euu1a")
+font_size = 64
+
+[node name="Label3D4" type="Label3D" parent="Node3D" unique_id=26532594]
+transform = Transform3D(1.2548878e-07, 0, -0.9999999, 0, 1.4311708, 0, 0.9569495, 0, 1.3113414e-07, -2.042101, -0.014877796, 0.06791986)
+texture_filter = 0
+outline_modulate = Color(0, 0, 0, 0)
+text = "ТЕЛЕГА"
+font = ExtResource("3_euu1a")
+font_size = 64
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D" unique_id=1927057790]
+transform = Transform3D(0.99999803, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
+mesh = SubResource("BoxMesh_ffgcb")
+surface_material_override/0 = SubResource("StandardMaterial3D_dlaiq")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=729164630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35865784, 0)
+light_color = Color(0.8616934, 0.7588424, 0.5601058, 1)
