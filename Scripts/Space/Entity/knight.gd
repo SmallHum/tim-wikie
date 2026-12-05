@@ -1,4 +1,5 @@
 extends CharacterBody3D
+class_name Knight
 
 @export var sprite: AnimatedSprite3D
 @export var bullet_scene: PackedScene

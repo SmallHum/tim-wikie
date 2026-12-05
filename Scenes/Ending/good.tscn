@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://3m7vdu0mqogg"]
+
+[ext_resource type="Texture2D" uid="uid://bb3cac8ppn77b" path="res://Graphics/Dialogue/концовка2.png" id="1_csoc0"]
+[ext_resource type="AudioStream" uid="uid://dp5he5nfm2y7r" path="res://Music/medievambient.ogg" id="2_2lxx2"]
+
+[sub_resource type="GDScript" id="GDScript_b5k65"]
+resource_name = "ending"
+script/source = "extends Node2D
+
+@export var sprite: Sprite2D
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+"
+
+[node name="Good" type="Node2D" unique_id=603089365]
+script = SubResource("GDScript_b5k65")
+
+[node name="Концовка2" type="Sprite2D" parent="." unique_id=948636551]
+position = Vector2(640, 360)
+texture = ExtResource("1_csoc0")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=581179135]
+stream = ExtResource("2_2lxx2")
+autoplay = true

@@ -1,0 +1,249 @@
+[gd_scene format=3 uid="uid://cs8hv7qpnv048"]
+
+[ext_resource type="PackedScene" uid="uid://b8er2asw0p870" path="res://Scenes/Space/tolyan_incubator.tscn" id="1_1ff3a"]
+[ext_resource type="AudioStream" uid="uid://bmnvawsn7dy1k" path="res://Sounds/Dialogue/tolyan_6.ogg" id="2_kj63f"]
+[ext_resource type="AudioStream" uid="uid://ds4skdtx380y" path="res://Sounds/Dialogue/tolyan_7.ogg" id="3_icchp"]
+[ext_resource type="AudioStream" uid="uid://c6t26ceslylpw" path="res://Sounds/Dialogue/tolyan_1.ogg" id="4_8ipd1"]
+[ext_resource type="AudioStream" uid="uid://b0j3rpc0xu5cr" path="res://Sounds/Dialogue/tolyan_2.ogg" id="5_lavkw"]
+[ext_resource type="AudioStream" uid="uid://gd3ys6wun5jv" path="res://Sounds/Dialogue/tolyan_3.ogg" id="6_bsu20"]
+[ext_resource type="AudioStream" uid="uid://eveitflvacos" path="res://Sounds/Dialogue/tolyan_4.ogg" id="7_fhel8"]
+[ext_resource type="AudioStream" uid="uid://bxtloourhqhor" path="res://Sounds/Dialogue/tolyan_5.ogg" id="8_bl6so"]
+[ext_resource type="PackedScene" uid="uid://dq1d4nw44uu1k" path="res://Scenes/Space/preset_dungeon_space.tscn" id="9_j1o6k"]
+[ext_resource type="PackedScene" uid="uid://qwumo08tmoci" path="res://Scenes/Space/Entity/player.tscn" id="10_oocbu"]
+[ext_resource type="PackedScene" uid="uid://cv82aovyyvfs6" path="res://Scenes/UI/dungeon_map.tscn" id="11_f0fbv"]
+[ext_resource type="Resource" uid="uid://dsyp8cw70ilnw" path="res://Resources/first_level.tres" id="12_mqnyj"]
+[ext_resource type="Texture2D" uid="uid://dyax6tnrlnaae" path="res://Graphics/UI/kompas.png" id="13_q7v04"]
+[ext_resource type="Texture2D" uid="uid://dcqxyj47iji0i" path="res://Graphics/UI/strelka.png" id="14_pseqe"]
+[ext_resource type="PackedScene" uid="uid://nwxlfnhkf4a" path="res://Scenes/Space/Entity/goblin_on_a_bike.tscn" id="15_6twl4"]
+[ext_resource type="PackedScene" uid="uid://p83iixm3p0do" path="res://Scenes/Space/Entity/mother.tscn" id="16_j57t2"]
+[ext_resource type="PackedScene" uid="uid://btv6kgj03qfys" path="res://Scenes/Space/Entity/knight.tscn" id="17_avk15"]
+[ext_resource type="PackedScene" uid="uid://5jtq8pxhbgnu" path="res://Scenes/Space/Entity/probka.tscn" id="18_e3r7a"]
+[ext_resource type="PackedScene" uid="uid://bsu3ebw63ea1g" path="res://Scenes/Space/Entity/new_mother.tscn" id="19_yl3i8"]
+[ext_resource type="PackedScene" uid="uid://b0sadxhn7540e" path="res://Scenes/Space/Entity/marble_saying.tscn" id="20_solsi"]
+[ext_resource type="PackedScene" uid="uid://c25udx8qpdkjf" path="res://Scenes/Space/Entity/entrance.tscn" id="21_xrja5"]
+[ext_resource type="PackedScene" uid="uid://cts5d7vrcdd86" path="res://Scenes/Space/TotalScene.tscn" id="22_cnqtm"]
+[ext_resource type="AudioStream" uid="uid://dvvgnjs0wpgcc" path="res://Music/dungeon/1/1-bass.ogg" id="23_kj63f"]
+[ext_resource type="AudioStream" uid="uid://dfhqh8gwyijsc" path="res://Music/dungeon/1/1-arp.ogg" id="24_icchp"]
+[ext_resource type="AudioStream" uid="uid://c8v4l0io5rl84" path="res://Music/dungeon/1/1-chords-main.ogg" id="25_bsu20"]
+[ext_resource type="AudioStream" uid="uid://b2hiop2k0254u" path="res://Music/dungeon/1/1-melody.ogg" id="26_lavkw"]
+[ext_resource type="AudioStream" uid="uid://c5rm1loead84a" path="res://Music/dungeon/2/2-drums.ogg" id="27_bsu20"]
+
+[sub_resource type="GDScript" id="GDScript_v8xiy"]
+resource_name = "compass"
+script/source = "extends Sprite2D
+
+@onready var player: CharacterBody3D = get_viewport().get_camera_3d().get_parent()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	rotation = player.rotation.y
+"
+
+[sub_resource type="GDScript" id="GDScript_27sjm"]
+resource_name = "typer"
+script/source = "extends PanelContainer
+
+@export var text_edit: TextEdit
+
+
+var is_open: bool = false
+@onready var open_position: Vector2 = position
+@onready var close_position: Vector2 = position + Vector2(0, 1000)
+func _ready() -> void:
+	close()
+	position = close_position
+	
+func open() -> void:
+	is_open = true
+	Player.instance.movement_allowed = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	position = close_position
+	text_edit.text = \"\"
+	create_tween().tween_property(self, \"position\", open_position, 0.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CIRC)
+	
+func close() -> void:
+	is_open = false
+	Player.instance.movement_allowed = true
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	position = open_position
+	create_tween().tween_property(self, \"position\", close_position, 0.2).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CIRC)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if event.keycode == KEY_ESCAPE and event.is_pressed():
+			if is_open:
+				await get_tree().process_frame
+				close()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="GDScript" id="GDScript_lv0na"]
+resource_name = "сказать"
+script/source = "extends Button
+
+@export var marble_saying: Node3D
+
+const ALLOWED = \"пусть сгинет всякий познавший смысл сия послания\"
+
+@onready var typer = $\"../..\"
+@onready var text_edit: TextEdit = $\"../TextEdit\"
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pressed.connect(
+		proceed
+	)
+	
+func proceed() -> void:
+	typer.close()
+	if text_edit.text.to_lower().contains(ALLOWED):
+		marble_saying.proceed()
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_bsu20"]
+line_spacing = -1.875
+font_size = 14
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Gameplay" type="Node" unique_id=775650727]
+
+[node name="TolyanIncubator" parent="." unique_id=323595382 node_paths=PackedStringArray("probka_node") instance=ExtResource("1_1ff3a")]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 24.065454, 0.098991096, -95.721794)
+probka_node = NodePath("../Probka")
+new_dialogues = Array[String](["Ну что я, о многом прошу? Она уже достаточно прожила. Ей уже сколько, 6C64 лет. Как это на десятичном...", "Ну в общем, много пожила, знаешь. Ты и мне, и ей поможешь. Я тебе очень благодарен буду! До конца жизни, если,  конечно, поможешь, вот."])
+new_audios = Array[AudioStream]([ExtResource("2_kj63f"), ExtResource("3_icchp")])
+audios = Array[AudioStream]([ExtResource("4_8ipd1"), ExtResource("5_lavkw"), ExtResource("6_bsu20"), ExtResource("7_fhel8"), ExtResource("8_bl6so")])
+
+[node name="PresetDungeonSpace" parent="." unique_id=613065902 instance=ExtResource("9_j1o6k")]
+
+[node name="World" parent="PresetDungeonSpace" index="0" unique_id=1926311874 node_paths=PackedStringArray("dungeon_converter")]
+dungeon_converter = NodePath("../../Control/DungeonConverter")
+
+[node name="Kazan4" parent="PresetDungeonSpace" index="6" unique_id=1929414252]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 55.765278, 6.6475673, -61.512062)
+
+[node name="Player" parent="." unique_id=725281474 node_paths=PackedStringArray("bass", "arp", "chords", "melody", "drums") instance=ExtResource("10_oocbu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.074251175, 13.485272, 0.743114)
+bass = NodePath("../bass")
+arp = NodePath("../arp")
+chords = NodePath("../chords")
+melody = NodePath("../melody")
+drums = NodePath("../drums")
+
+[node name="Control" parent="." unique_id=1552083001 node_paths=PackedStringArray("hint_label") instance=ExtResource("11_f0fbv")]
+offset_left = 192.0
+offset_top = 63.0
+offset_right = -201.0
+offset_bottom = -56.0
+hint_label = NodePath("../Label")
+metadata/_edit_use_anchors_ = true
+
+[node name="DungeonConverter" parent="Control" index="0" unique_id=1741963798]
+test_unpack = ExtResource("12_mqnyj")
+
+[node name="TextureRect" parent="Control/DungeonConverter" index="0" unique_id=874908143]
+offset_left = 501.0
+offset_top = 460.0
+offset_right = 629.0
+offset_bottom = 588.0
+
+[node name="Background" parent="Control/VBoxContainer/HBoxContainer/MapContainer" parent_id_path=PackedInt32Array(1552083001, 2003889317) index="0" unique_id=1918961099]
+offset_right = 647.0
+offset_bottom = 536.0
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1452893380]
+position = Vector2(1052, 653)
+texture = ExtResource("13_q7v04")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=500553520]
+position = Vector2(1052, 653)
+texture = ExtResource("14_pseqe")
+script = SubResource("GDScript_v8xiy")
+
+[node name="GoblinOnABike" parent="." unique_id=66488106 instance=ExtResource("15_6twl4")]
+transform = Transform3D(0.090407096, 0, 0.9959049, 0, 1, 0, -0.9959049, 0, 0.090407096, -37.21293, -4.123333, -22.238878)
+
+[node name="Mother" parent="." unique_id=330595171 instance=ExtResource("16_j57t2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.04559, 5.4155517, -75.46416)
+
+[node name="Knight" parent="." unique_id=69038187 instance=ExtResource("17_avk15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.251785, 11.095888, -73.64741)
+
+[node name="Knight2" parent="." unique_id=825894721 instance=ExtResource("17_avk15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.347155, 11.095888, -66.64741)
+
+[node name="Knight3" parent="." unique_id=399809421 instance=ExtResource("17_avk15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.579082, 6.103447, -52.1153)
+
+[node name="Probka" parent="." unique_id=1348795247 node_paths=PackedStringArray("mom_node") instance=ExtResource("18_e3r7a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.531008, 1.4998966, -96.83434)
+mom_node = NodePath("../Mother")
+new_mom_scene = ExtResource("19_yl3i8")
+
+[node name="MarbleSaying" parent="." unique_id=1821046576 node_paths=PackedStringArray("incubator_node", "typer") instance=ExtResource("20_solsi")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 22.697746, 0.93914604, -96.52473)
+incubator_node = NodePath("../TolyanIncubator")
+typer = NodePath("../Typer")
+
+[node name="Typer" type="PanelContainer" parent="." unique_id=1613259341 node_paths=PackedStringArray("text_edit")]
+offset_left = 448.0
+offset_top = 416.0
+offset_right = 823.0
+offset_bottom = 562.0
+script = SubResource("GDScript_27sjm")
+text_edit = NodePath("VBoxContainer/TextEdit")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Typer" unique_id=2134122542]
+layout_mode = 2
+
+[node name="TextEdit" type="TextEdit" parent="Typer/VBoxContainer" unique_id=1568973555]
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "Перевод"
+
+[node name="Button" type="Button" parent="Typer/VBoxContainer" unique_id=2049336255 node_paths=PackedStringArray("marble_saying")]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Готово"
+script = SubResource("GDScript_lv0na")
+marble_saying = NodePath("../../../MarbleSaying")
+
+[node name="Entrance" parent="." unique_id=1724157404 instance=ExtResource("21_xrja5")]
+transform = Transform3D(-5, 0, 7.54979e-07, 0, 5, 0, -7.54979e-07, 0, -5, 0, 13.801504, 2.4089284)
+next_scene = ExtResource("22_cnqtm")
+
+[node name="bass" type="AudioStreamPlayer" parent="." unique_id=643780351]
+stream = ExtResource("23_kj63f")
+autoplay = true
+
+[node name="arp" type="AudioStreamPlayer" parent="." unique_id=428669231]
+stream = ExtResource("24_icchp")
+autoplay = true
+
+[node name="chords" type="AudioStreamPlayer" parent="." unique_id=996957044]
+stream = ExtResource("25_bsu20")
+autoplay = true
+
+[node name="melody" type="AudioStreamPlayer" parent="." unique_id=2119166639]
+stream = ExtResource("26_lavkw")
+autoplay = true
+
+[node name="drums" type="AudioStreamPlayer" parent="." unique_id=1363950820]
+stream = ExtResource("27_bsu20")
+autoplay = true
+
+[node name="Label" type="Label" parent="." unique_id=1446315530]
+custom_minimum_size = Vector2(0.69, 0)
+offset_left = 842.0
+offset_top = 505.0
+offset_right = 1017.0
+offset_bottom = 660.0
+text = "Левой кнопкой мышки тайл в списке нашли, левой начертили. А правой лишнее стираем, и средней листаем."
+label_settings = SubResource("LabelSettings_bsu20")
+autowrap_mode = 2
+
+[editable path="PresetDungeonSpace"]
+[editable path="Control"]

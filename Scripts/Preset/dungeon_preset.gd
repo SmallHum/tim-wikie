@@ -11,3 +11,4 @@ func _ready() -> void:
 	instance = self
 	await get_tree().process_frame
 	dungeon_converter.unpack(blank_map)
+	CurrentScene.instance.fourbythree()

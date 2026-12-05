@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://ioa2ao1fnb4v"]
+
+[ext_resource type="Texture2D" uid="uid://f45qic54ppq3" path="res://Graphics/Dialogue/кингпин разинул рот и молчит.png" id="1_8cpf4"]
+[ext_resource type="AudioStream" uid="uid://c6akixr74o5ab" path="res://Sounds/Dialogue/opening1.ogg" id="1_dh1y4"]
+[ext_resource type="Texture2D" uid="uid://he3wfusn3tx2" path="res://Graphics/Dialogue/кингпин минуточку 1.png" id="1_jvduy"]
+[ext_resource type="PackedScene" uid="uid://cs8hv7qpnv048" path="res://Scenes/gameplay.tscn" id="1_l3vx0"]
+[ext_resource type="AudioStream" uid="uid://dr0w8kj1ingh1" path="res://Sounds/Dialogue/opening2.ogg" id="2_n5rji"]
+[ext_resource type="Texture2D" uid="uid://cbpl7nlht3js0" path="res://Graphics/Dialogue/кингпин бадон бласте1.png" id="2_qujdf"]
+[ext_resource type="AudioStream" uid="uid://cnjj816vwi65h" path="res://Sounds/Dialogue/5 дек., 02.41​.ogg" id="3_l3vx0"]
+[ext_resource type="Texture2D" uid="uid://d0xljfimi7stq" path="res://Graphics/Dialogue/кингпин замах.png" id="3_x37it"]
+[ext_resource type="AudioStream" uid="uid://cx1dwe0qwpkji" path="res://Sounds/Dialogue/openning3453665.ogg" id="4_4s75j"]
+[ext_resource type="Texture2D" uid="uid://cpq5w3acbsih" path="res://Graphics/Dialogue/кингпин удар.png" id="4_dqww2"]
+[ext_resource type="Texture2D" uid="uid://c3kqdkcrkxsxx" path="res://Graphics/Dialogue/кингпин молчит.png" id="5_0p3uj"]
+[ext_resource type="AudioStream" uid="uid://0mg7lj2cahb7" path="res://Sounds/Dialogue/opening 98.ogg" id="5_l4r2v"]
+[ext_resource type="AudioStream" uid="uid://epdlrnof1qyg" path="res://Sounds/Dialogue/opening99.ogg" id="6_u5pkt"]
+[ext_resource type="Texture2D" uid="uid://35b6wqsppklr" path="res://Graphics/Dialogue/фон.png" id="8_l4r2v"]
+[ext_resource type="AudioStream" uid="uid://blno2wm0g4st1" path="res://Sounds/Dialogue/cast.ogg" id="8_u5pkt"]
+[ext_resource type="Texture2D" uid="uid://dxf7wurmrv5pu" path="res://Graphics/Dialogue/black.png" id="9_n5rji"]
+[ext_resource type="AudioStream" uid="uid://bp7fera7hf7en" path="res://Sounds/Dialogue/fade.ogg" id="9_ox2p6"]
+[ext_resource type="Texture2D" uid="uid://dq1nfbywi23r" path="res://Graphics/Dialogue/средний фон.png" id="9_u5pkt"]
+[ext_resource type="AudioStream" uid="uid://c04soakyob3hq" path="res://Music/outside.ogg" id="19_jrfaj"]
+
+[sub_resource type="GDScript" id="GDScript_61613"]
+resource_name = "dialogue_sequence"
+script/source = "extends Node2D
+
+@export var next_scene: PackedScene
+
+@export var player: AudioStreamPlayer
+@export var label: Label
+@export var sprite: AnimatedSprite2D
+@export var music: AudioStreamPlayer
+	
+@export var texts: Array[String]
+@export var audios: Array[AudioStream]
+@export var animations: Array[StringName]
+
+@export var fade: AudioStream
+
+func _ready() -> void:
+	next_dialogue()
+	player.finished.connect(_on_audio_finished)
+	
+func _on_audio_finished() -> void:
+	match sprite.animation:
+		&\"talking\":
+			sprite.play(&\"silent\")
+		&\"biden_blast\":
+			player.stop()
+			player.stream = fade
+			player.play()
+			CurrentScene.instance.switch_scene(next_scene)
+	
+var dialogue_index = 0
+func next_dialogue() -> void:
+	if dialogue_index >= texts.size():
+		player.stop()
+		player.stream = fade
+		player.play()
+		CurrentScene.instance.fourbythree()
+		CurrentScene.instance.switch_scene(next_scene)
+		return
+	if dialogue_index == 3:
+		music.play()
+	player.stop()
+	player.stream = audios[dialogue_index]
+	player.play()
+	label.text = texts[dialogue_index]
+	sprite.play(animations[dialogue_index])
+	dialogue_index += 1
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.is_pressed():
+		if event.keycode == KEY_E or event.keycode == KEY_ENTER or event.keycode == KEY_SPACE:
+			next_dialogue()
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ffgcb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_jvduy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qujdf")
+}],
+"loop": 0,
+"name": &"biden_blast",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_n5rji")
+}],
+"loop": 1,
+"name": &"black",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_x37it")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dqww2")
+}],
+"loop": 0,
+"name": &"punch",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_0p3uj")
+}],
+"loop": 1,
+"name": &"silent",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8cpf4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_0p3uj")
+}],
+"loop": 1,
+"name": &"talking",
+"speed": 6.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ffgcb"]
+font_size = 24
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Kingpin" type="Node2D" unique_id=996182336 node_paths=PackedStringArray("player", "label", "sprite", "music")]
+script = SubResource("GDScript_61613")
+next_scene = ExtResource("1_l3vx0")
+player = NodePath("AudioStreamPlayer")
+label = NodePath("Label")
+sprite = NodePath("Sprite2D")
+music = NodePath("Music")
+texts = Array[String](["Я - Тим Викий. Местный картёжник.", "Я очень давно промышляю этим ремеслом, однако моя история...", "Не терзает меня твоя история! Ближе к сути.", "В уделах моих подземелье имеется. От тебя требуется: на бумаге начертить, площадь посчитать. Если получится, письмо тёмное их разгадать.", "Справишься - дам мешок муки, без обману.", "Идёт! всё будет сделано до первых петухов!", "..."])
+audios = Array[AudioStream]([ExtResource("1_dh1y4"), ExtResource("2_n5rji"), ExtResource("3_l3vx0"), ExtResource("4_4s75j"), ExtResource("5_l4r2v"), ExtResource("6_u5pkt"), ExtResource("8_u5pkt")])
+animations = Array[StringName]([&"black", &"black", &"punch", &"talking", &"talking", &"silent", &"biden_blast"])
+fade = ExtResource("9_ox2p6")
+
+[node name="Фон" type="Sprite2D" parent="." unique_id=1494672547]
+position = Vector2(640, 360)
+texture = ExtResource("8_l4r2v")
+
+[node name="СреднийФон" type="Sprite2D" parent="." unique_id=2069734728]
+position = Vector2(640, 360)
+texture = ExtResource("9_u5pkt")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1363194369]
+position = Vector2(-379.99985, -187)
+scale = Vector2(1.5937498, 1.2597224)
+sprite_frames = SubResource("SpriteFrames_ffgcb")
+animation = &"talking"
+frame_progress = 0.049717445
+centered = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=127704571]
+volume_db = 8.134
+
+[node name="Label" type="Label" parent="." unique_id=1312696273]
+offset_left = 329.0
+offset_top = 558.0
+offset_right = 952.0
+offset_bottom = 666.0
+pivot_offset_ratio = Vector2(0.5, 0)
+text = "сутбитрывапв апвапва  пвапвапвавапаапаввааввввввапвапвапвапв вап вап вап вап  "
+label_settings = SubResource("LabelSettings_ffgcb")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=277195462]
+stream = ExtResource("19_jrfaj")

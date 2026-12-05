@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://pfo6l38at8p2"]
+
+[ext_resource type="Texture2D" uid="uid://byvjy1m7duns4" path="res://Graphics/Dialogue/спастбо (2).jpg" id="1_jwdmw"]
+[ext_resource type="AudioStream" uid="uid://dp5he5nfm2y7r" path="res://Music/medievambient.ogg" id="2_b5k65"]
+
+[node name="Good" type="Node2D" unique_id=603089365]
+
+[node name="Концовка2" type="Sprite2D" parent="." unique_id=948636551]
+position = Vector2(640, 360)
+texture = ExtResource("1_jwdmw")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=581179135]
+stream = ExtResource("2_b5k65")
+autoplay = true

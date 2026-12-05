@@ -1,43 +1,14 @@
 [gd_scene format=3 uid="uid://b8er2asw0p870"]
 
 [ext_resource type="ArrayMesh" uid="uid://bo4qyq55pnojv" path="res://Graphics/Space/big_incubator.obj" id="1_1v6xc"]
+[ext_resource type="Script" uid="uid://cfxn12t3377c7" path="res://Scripts/Space/Entity/tolyan_incubator.gd" id="1_uv3ao"]
 [ext_resource type="Texture2D" uid="uid://mo7kvob3jn1f" path="res://Graphics/Space/Artifacts/cub_trans.png" id="2_8ryat"]
 [ext_resource type="PackedScene" uid="uid://celvu156lggq8" path="res://Scenes/Space/Entity/tolyan.tscn" id="3_1v6xc"]
 [ext_resource type="ArrayMesh" uid="uid://de22gnbve6kvw" path="res://Graphics/Space/tiny_incubator.obj" id="4_8ryat"]
 [ext_resource type="Script" uid="uid://gus1mjxrqsbm" path="res://Scripts/Space/interaction_message.gd" id="6_up71f"]
 [ext_resource type="FontFile" uid="uid://rdlv18a8t4s3" path="res://Graphics/SimvolicaCyrillic.ttf" id="7_2pg8d"]
-[ext_resource type="Texture2D" uid="uid://vt686j43ulu0" path="res://Graphics/Space/Artifacts/big_smoke.png" id="7_yoqvy"]
+[ext_resource type="Material" uid="uid://bilopqs58ogb2" path="res://Graphics/Space/Artifacts/atlantis_smoke.tres" id="7_yoqvy"]
 [ext_resource type="AudioStream" uid="uid://dlqxkqdt48eei" path="res://Music/tolyan_speech.ogg" id="8_yoqvy"]
-
-[sub_resource type="GDScript" id="GDScript_drdnd"]
-resource_name = "tolyan_dialogue"
-script/source = "extends Dialogable
-
-@export var probka_node: Interactible
-@export var target_probka_position: Node3D
-
-@export var new_dialogues: Array[String]
-@export var new_audios: Array[AudioStream]
-
-@export var particles: GPUParticles3D
-
-@export var ambient_player: AudioStreamPlayer3D
-
-var reached: bool = false
-
-func final() -> void:
-	if reached: return
-	reached = true
-	probka_node.global_position = target_probka_position.global_position
-	dialogues = new_dialogues
-	audios = new_audios
-
-func proceed() -> void:
-	ambient_player.play()
-	particles.emitting = true
-	await get_tree().create_timer(1.2).timeout
-	particles.emitting = false
-"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3doey"]
 transparency = 4
@@ -67,16 +38,6 @@ func _process(delta: float) -> void:
 	visible = original.visible
 "
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uv3ao"]
-transparency = 1
-albedo_color = Color(1, 1, 1, 0.4509804)
-albedo_texture = ExtResource("7_yoqvy")
-heightmap_scale = 14.443
-texture_filter = 0
-billboard_mode = 1
-billboard_keep_scale = true
-grow_amount = -0.516
-
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nktgc"]
 emission_shape_scale = Vector3(0.62, 0.675, 0.615)
 emission_shape = 1
@@ -92,13 +53,13 @@ gravity = Vector3(0, 0.325, 0)
 [sub_resource type="QuadMesh" id="QuadMesh_ryjey"]
 
 [node name="TolyanIncubator" type="CharacterBody3D" unique_id=323595382 node_paths=PackedStringArray("target_probka_position", "particles", "ambient_player", "dialogue_window", "player")]
-script = SubResource("GDScript_drdnd")
+script = ExtResource("1_uv3ao")
 target_probka_position = NodePath("Node3D")
 particles = NodePath("GPUParticles3D2")
 ambient_player = NodePath("AudioStreamPlayer3D2")
 dialogue_window = NodePath("Message2")
 player = NodePath("AudioStreamPlayer3D")
-dialogues = Array[String](["Ну что тебе, сгинуть после послания? Конечно нет! Вот. Все мы с вами люди, да? Вот.", "Ну, я вокруг да около ходить не буду, слушай, вот ты наверняка... вы же наверняка видели вот, труба торчит из земли и дышит.", "Труба. Это моя мать. Она свет не любит, её даже здесь слепило, даже потушенные факелы не помогали.", "И вот, она владеет подземельем этим по закону. Я в этом подземелье вообще с рождения самого и в случае,  если мама умрёт, то я, как старший выращенный в инкубаторе, по закону наследую это подземелье.", "Короче, ходить вокруг да около не буду, на пробку и сделай правильное дело, так скажем."])
+dialogues = Array[String](["Ну что тебе, сгинуть после послания? Конечно нет! Вот. Все мы с вами люди, да? Вот.", "Ну, я вокруг да около ходить не буду, слушай, вот ты наверняка... вы же наверняка видели вот, труба торчит из земли и дышит.", "Труба. Это моя мать. Она свет не любит, её даже здесь слепило, даже потушенные факела не помогали.", "И вот, она владеет подземельем этим по закону. Я в этом подземелье вообще с рождения самого и в случае,  если мама умрёт, то я, как старший выращенный в инкубаторе, по закону наследую это подземелье.", "Короче, ходить вокруг да около не буду, на пробку и сделай правильное дело, так скажем."])
 audios = Array[AudioStream]([null, null, null, null, null])
 metadata/_custom_type_script = "uid://dg06s34khfvy7"
 
@@ -198,7 +159,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2815843, 0.10250282, -0.51
 
 [node name="GPUParticles3D2" type="GPUParticles3D" parent="." unique_id=494119132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65283644, -0.60222816)
-material_override = SubResource("StandardMaterial3D_uv3ao")
+material_override = ExtResource("7_yoqvy")
 emitting = false
 amount = 241
 process_material = SubResource("ParticleProcessMaterial_nktgc")
@@ -207,3 +168,4 @@ draw_pass_1 = SubResource("QuadMesh_ryjey")
 [node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="." unique_id=972311143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5426837, -0.46120805)
 stream = ExtResource("8_yoqvy")
+max_distance = 12.0

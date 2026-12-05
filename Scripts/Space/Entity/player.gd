@@ -8,6 +8,16 @@ static var instance: Player
 
 @onready var initial_camera_position: Vector3 = camera.position
 
+@export var bass: AudioStreamPlayer
+@export var arp: AudioStreamPlayer
+@export var chords: AudioStreamPlayer
+@export var melody: AudioStreamPlayer
+@export var drums: AudioStreamPlayer
+@export var feeler: Area3D
+
+var action_level: float = 0.0
+var tolyan_level: float = 0.0
+
 var speed = 6.0
 
 var movement_allowed: bool = true
@@ -52,6 +62,16 @@ func stand_up() -> void:
 
 var walk_phase: float = 0.0
 func _physics_process(delta: float) -> void:
+	action_level = lerp(action_level, feeler.exist, 0.05)
+	tolyan_level = lerp(tolyan_level, feeler.tolyan, 0.05)
+	
+	if drums != null:
+		drums.volume_linear = action_level
+		arp.volume_linear = action_level
+		chords.volume_linear = action_level
+		bass.volume_linear = 1.0-tolyan_level
+		melody.volume_linear = 1.0-tolyan_level
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		

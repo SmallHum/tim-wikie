@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/2-melody-start.ogg-b8e87777b524d0d75fc476df37
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

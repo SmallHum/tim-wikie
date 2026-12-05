@@ -29,8 +29,42 @@ func _process(delta: float) -> void:
 [sub_resource type="BoxShape3D" id="BoxShape3D_ffgcb"]
 size = Vector3(0.5800781, 1.954483, 0.61621094)
 
-[node name="Player" type="CharacterBody3D" unique_id=725281474]
+[sub_resource type="GDScript" id="GDScript_bsu20"]
+resource_name = "feeler"
+script/source = "extends Area3D
+
+var enemy_count: int = 0
+var exist: float = 0
+var tolyan: float = 0.0
+
+func _ready() -> void:
+	body_entered.connect(on_body_entered)
+	body_exited.connect(on_body_exited)
+
+func on_body_entered(body: Node3D):
+	if body is GoblinOnABike or body is Knight or body is Mother:
+		enemy_count += 1
+		exist = 1
+	if body is Tolyan:
+		tolyan = 1
+		
+func on_body_exited(body: Node3D):
+	if body is GoblinOnABike or body is Knight or body is Mother:
+		enemy_count -= 1
+		
+	if enemy_count == 0:
+		exist = 0
+	if body is Tolyan:
+		tolyan = 0
+		
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oxfcf"]
+size = Vector3(22.00879, 13.137695, 23.722656)
+
+[node name="Player" type="CharacterBody3D" unique_id=725281474 node_paths=PackedStringArray("feeler")]
 script = ExtResource("1_5seqx")
+feeler = NodePath("Feeler")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1357793871]
 shape = SubResource("CapsuleShape3D_ffgcb")
@@ -61,3 +95,12 @@ shape = SubResource("BoxShape3D_ffgcb")
 
 [node name="Torch" parent="." unique_id=154987511 instance=ExtResource("3_oxfcf")]
 transform = Transform3D(-0.475, -1.3380075e-12, 7.1682976e-08, -2.3959528e-09, 0.47473487, -0.015867678, -7.164292e-08, -0.015867678, -0.47473487, 0.33384103, 0.46304297, -0.19397154)
+
+[node name="Feeler" type="Area3D" parent="." unique_id=879296008]
+collision_layer = 3
+collision_mask = 3
+script = SubResource("GDScript_bsu20")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Feeler" unique_id=1598742977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006919861, 0)
+shape = SubResource("BoxShape3D_oxfcf")

@@ -50,10 +50,10 @@ func draw_tile(tile_resource: TileResource, map_tile_converter: Node) -> void:
 	if tile_resource.neighbour_tag == neighbour_tag:
 		return
 	draw_locked = true
-	await erase_animation()
+	#await erase_animation()
 	map_tile_converter.unpack(tile_resource, self)
 	update_neighbours()
-	await draw_animation()
+	#await draw_animation()
 	draw_locked = false
 	
 func texture_from_atlas(mask: int) -> Texture2D:

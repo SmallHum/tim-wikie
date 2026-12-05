@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/1-drums-start.ogg-b55c9ace894476a28a624fc03be
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

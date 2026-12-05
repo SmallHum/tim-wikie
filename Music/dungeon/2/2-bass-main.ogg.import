@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/2-bass-main.ogg-4519896e3f03c102341eb621ad3a7
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

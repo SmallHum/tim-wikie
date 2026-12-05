@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://cts5d7vrcdd86"]
 
 [ext_resource type="Texture2D" uid="uid://cupqqjn8nd3qu" path="res://Graphics/UI/Background/map_texture.webp" id="1_7alch"]
+[ext_resource type="PackedScene" uid="uid://3m7vdu0mqogg" path="res://Scenes/Ending/good.tscn" id="1_bmecg"]
 [ext_resource type="Texture2D" uid="uid://bm4bxllvv6dbt" path="res://Graphics/Space/Stairs/stairs.png" id="2_nq3c7"]
+[ext_resource type="PackedScene" uid="uid://c783mfisnxmir" path="res://Scenes/Ending/bad.tscn" id="2_t6aj6"]
+[ext_resource type="PackedScene" uid="uid://pfo6l38at8p2" path="res://Scenes/Ending/tolyan.tscn" id="3_bmecg"]
 
 [sub_resource type="GDScript" id="GDScript_ffgcb"]
 resource_name = "result"
@@ -9,16 +12,25 @@ script/source = "extends Control
 
 @export var progress_bar: TextureProgressBar
 
+@export var percent_label: Label
+
+@export var good_ending_scene: PackedScene
+@export var bad_ending_scene: PackedScene
+@export var tolyan_ending_scene: PackedScene
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var resulting_percent = CurrentScene.instance.compare_dungeon_resources()*100
 	await get_tree().create_timer(1.0).timeout
 	create_tween().tween_property(progress_bar, \"value\", resulting_percent, 2).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CIRC)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	percent_label.text = str(int(resulting_percent))+\"%\"
+	await get_tree().create_timer(2.0).timeout
+	if CurrentScene.instance.helped_tolyan:
+		CurrentScene.instance.switch_scene(tolyan_ending_scene)
+	if CurrentScene.instance.result_percent >= 75.0:
+		CurrentScene.instance.switch_scene(good_ending_scene)
+	CurrentScene.instance.switch_scene(bad_ending_scene)
+		
 "
 
 [sub_resource type="LabelSettings" id="LabelSettings_ffgcb"]
@@ -26,7 +38,12 @@ font_size = 24
 outline_size = 7
 outline_color = Color(0, 0, 0, 1)
 
-[node name="TotalScene" type="Control" unique_id=752986854 node_paths=PackedStringArray("progress_bar")]
+[sub_resource type="LabelSettings" id="LabelSettings_bmecg"]
+font_size = 64
+outline_size = 7
+outline_color = Color(0, 0, 0, 1)
+
+[node name="TotalScene" type="Control" unique_id=752986854 node_paths=PackedStringArray("progress_bar", "percent_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,7 +51,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = SubResource("GDScript_ffgcb")
-progress_bar = NodePath("TextureProgressBar")
+progress_bar = NodePath("TextureProgressBar2")
+percent_label = NodePath("Label2")
+good_ending_scene = ExtResource("1_bmecg")
+bad_ending_scene = ExtResource("2_t6aj6")
+tolyan_ending_scene = ExtResource("3_bmecg")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=224755498]
 layout_mode = 0
@@ -51,10 +72,30 @@ offset_bottom = 258.0
 text = "Результат работы..."
 label_settings = SubResource("LabelSettings_ffgcb")
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1527944890]
+[node name="Label2" type="Label" parent="." unique_id=2005836412]
+layout_mode = 0
+offset_left = 539.0
+offset_top = 418.0
+offset_right = 693.0
+offset_bottom = 506.0
+text = "..."
+label_settings = SubResource("LabelSettings_bmecg")
+horizontal_alignment = 1
+
+[node name="TextureProgressBar" type="ColorRect" parent="." unique_id=1522529175]
 layout_mode = 0
 offset_left = 369.0
 offset_top = 279.0
 offset_right = 881.0
 offset_bottom = 407.0
+color = Color(0.29, 0.2059, 0.25215498, 1)
+
+[node name="TextureProgressBar2" type="TextureProgressBar" parent="." unique_id=196870050]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 279.0
+offset_right = 881.0
+offset_bottom = 407.0
+value = -1.0
+allow_lesser = true
 texture_progress = ExtResource("2_nq3c7")

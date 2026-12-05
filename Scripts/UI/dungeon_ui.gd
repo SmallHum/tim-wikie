@@ -7,6 +7,8 @@ class_name DungeonUI
 @export var selected_tile: TileResource
 @export var eraser_tile: TileResource
 
+@export var hint_label: Label
+
 static var instance: DungeonUI
 
 var left_held: bool = false
@@ -37,12 +39,14 @@ func _notification(what: int) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
 func open() -> void:
+	hint_label.visible = true
 	Player.instance.movement_allowed = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	position = close_position
 	create_tween().tween_property(self, "position", open_position, 0.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CIRC)
 	
 func close() -> void:
+	hint_label.visible = false
 	Player.instance.movement_allowed = true
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	position = open_position

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dq1d4nw44uu1k"]
 
 [ext_resource type="Script" uid="uid://l4y101t2n5h3" path="res://Scripts/Preset/dungeon_preset.gd" id="1_11hrj"]
-[ext_resource type="Resource" uid="uid://d0iyaghhnwdk0" path="res://Resources/first_level.tres" id="2_jedlk"]
-[ext_resource type="Resource" uid="uid://d2avblqo3qv2c" path="res://Resources/blank_dungeon.tres" id="3_rfvis"]
+[ext_resource type="Resource" uid="uid://dsyp8cw70ilnw" path="res://Resources/first_level.tres" id="2_jedlk"]
+[ext_resource type="Resource" uid="uid://crkjpqnpq2htk" path="res://Resources/blank_dungeon.tres" id="3_rfvis"]
 [ext_resource type="ArrayMesh" uid="uid://n2s1d24e1bn4" path="res://Graphics/Space/FirstLevelPreset/stairs.obj" id="4_ex2bp"]
 [ext_resource type="Material" uid="uid://dgac064s0a70i" path="res://Graphics/Space/Stairs/Material.tres" id="5_2ydjv"]
 [ext_resource type="Texture2D" uid="uid://c63uf2fomh1yc" path="res://Graphics/Space/Artifacts/column2.png" id="5_s27cx"]
@@ -156,6 +156,9 @@ background_mode = 1
 background_energy_multiplier = 0.0
 ambient_light_energy = 0.0
 reflected_light_source = 1
+fog_enabled = true
+fog_light_energy = 0.11
+fog_height_density = 0.1975
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ffgcb"]
 size = Vector2(0.5, 1)

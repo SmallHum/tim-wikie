@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b65icm656rn5m" path="res://Graphics/Space/Artifacts/marble.jpg" id="4_id7wy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ffgcb"]
-size = Vector3(2.814209, 1.3901906, 2.5107422)
+size = Vector3(2.814209, 2.1676295, 2.5107422)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bhemm"]
 specular_mode = 2
@@ -23,7 +23,7 @@ uv1_triplanar = true
 [node name="Kazan" type="StaticBody3D" unique_id=1344309107]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=258676002]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9634254, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.57470596, 0)
 shape = SubResource("BoxShape3D_ffgcb")
 
 [node name="Kazan" type="MeshInstance3D" parent="." unique_id=1845322924]

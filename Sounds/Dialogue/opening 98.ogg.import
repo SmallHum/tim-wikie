@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://0mg7lj2cahb7"
+path="res://.godot/imported/opening 98.ogg-e30139bd0141b7381b41eb2cbd12abde.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/Dialogue/opening 98.ogg"
+dest_files=["res://.godot/imported/opening 98.ogg-e30139bd0141b7381b41eb2cbd12abde.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

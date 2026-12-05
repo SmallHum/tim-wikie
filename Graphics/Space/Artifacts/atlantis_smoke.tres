@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bilopqs58ogb2"]
+
+[ext_resource type="Texture2D" uid="uid://vt686j43ulu0" path="res://Graphics/Space/Artifacts/big_smoke.png" id="1_vb4s5"]
+
+[resource]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.59662944, 0.6920452, 0.853508, 0.4509804)
+albedo_texture = ExtResource("1_vb4s5")
+heightmap_scale = 14.443
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+grow_amount = -0.516

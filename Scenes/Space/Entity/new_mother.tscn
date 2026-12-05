@@ -10,6 +10,7 @@ script/source = "extends Interactible
 
 func interact() -> void:
 	probka_node.visible = true
+	CurrentScene.instance.helped_tolyan = true
 "
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ffgcb"]
