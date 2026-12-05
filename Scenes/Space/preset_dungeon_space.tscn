@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://l4y101t2n5h3" path="res://Scripts/Preset/dungeon_preset.gd" id="1_11hrj"]
 [ext_resource type="Resource" uid="uid://d0iyaghhnwdk0" path="res://Resources/first_level.tres" id="2_jedlk"]
+[ext_resource type="Resource" uid="uid://d2avblqo3qv2c" path="res://Resources/blank_dungeon.tres" id="3_rfvis"]
 [ext_resource type="ArrayMesh" uid="uid://n2s1d24e1bn4" path="res://Graphics/Space/FirstLevelPreset/stairs.obj" id="4_ex2bp"]
 [ext_resource type="Material" uid="uid://dgac064s0a70i" path="res://Graphics/Space/Stairs/Material.tres" id="5_2ydjv"]
 [ext_resource type="Texture2D" uid="uid://c63uf2fomh1yc" path="res://Graphics/Space/Artifacts/column2.png" id="5_s27cx"]
@@ -174,7 +175,7 @@ billboard_mode = 2
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
 script = ExtResource("1_11hrj")
 ideal_map = ExtResource("2_jedlk")
-blank_map = ExtResource("2_jedlk")
+blank_map = ExtResource("3_rfvis")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="World" unique_id=2074091946]
 visible = false
